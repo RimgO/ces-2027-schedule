@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CES 2027 巡り方マップ</title>
-<meta name="claude:search" content="CES 2027(ラスベガス、2027年1月6日〜9日)の巡り方ガイド。カテゴリを選ぶと会場の模式マップ上で該当ホールが光り、ホールを押すとブース番号帯・注目ブース・セッションが出る。日別のおすすめルート、フィジカルAI関連の約90ブース一覧とチェックリスト、会場間の移動手段つき。展示会フロアガイド、会場マップ、回り方プランナー。">
+<meta name="claude:search" content="CES 2027(ラスベガス、2027年1月6日〜9日)の巡り方ガイド。日本語と英語を切り替えられる。カテゴリを選ぶと会場の模式マップ上で該当ホールが光り、日別のおすすめルートに重ねて表示できる。ホールを押すとブース番号帯・注目ブース・セッションが出る。事前予約やチケットのリンク一覧、フィジカルAI関連の約90ブースのチェックリスト、会場間の移動手段つき。展示会フロアガイド、会場マップ、回り方プランナー、CES route planner。">
+<script>(function(){var l;try{l=localStorage.getItem('ces2027-lang')}catch(e){}l=l||(((navigator.language||'ja').slice(0,2)==='ja')?'ja':'en');document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* 案内サイン(ウェイファインディング)の発想: キャンパスごとに路線色、選択中は黄色の蛍光マーカー。左=選ぶ、右=地図、下=ブース表 */
+/* 案内サイン(ウェイファインディング)の発想: キャンパスごとに路線色、選択中は黄色の蛍光マーカー。左=選ぶ、右=地図、下=予約とブース表 */
 :root{--bg:#F2F4F3;--surface:#FFFFFF;--ink:#14202E;--muted:#5A6675;--line:#D3D8DC;--lvcc:#1F5FD0;--ven:#B8327A;--other:#0B8577;--hi:#FFC62B;--hi-ink:#14202E;
 --display:"Barlow Condensed","Zen Kaku Gothic New",sans-serif;--body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",Meiryo,sans-serif}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0E141C;--surface:#17202B;--ink:#E8EDF2;--muted:#94A1AF;--line:#2C3846;--lvcc:#6FA0FF;--ven:#F082B9;--other:#4CC9B8}}
@@ -16,6 +17,8 @@
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.7 var(--body);-webkit-text-size-adjust:100%}
+html[data-lang="en"] .ja{display:none!important}
+html:not([data-lang="en"]) .en{display:none!important}
 .wrap{max-width:1180px;margin:0 auto;padding:20px 16px 56px;display:flex;flex-direction:column;gap:20px}
 h1,h2,h3{margin:0;text-wrap:balance;line-height:1.3}
 button,input{font:inherit;color:inherit}
@@ -32,7 +35,11 @@ a{color:var(--lvcc)}
 <style>
 .head{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;justify-content:space-between}
 .head h1{font-size:28px;font-weight:700}
-.head .en{font-family:var(--display);font-size:15px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.head .top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.head .en-cap{font-family:var(--display);font-size:15px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.langsw{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.langsw button{border:0;background:transparent;padding:3px 12px;font-size:12.5px;font-weight:700;cursor:pointer;line-height:1.6}
+.langsw button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
 .hours{display:flex;flex-wrap:wrap;gap:6px}
 .hours div{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:4px 10px;font-size:12.5px;line-height:1.45}
 .hours b{font-family:var(--display);font-size:17px;letter-spacing:.02em;display:block}
@@ -40,16 +47,19 @@ a{color:var(--lvcc)}
 </style>
 <header class="head">
   <div>
-    <div class="en">Las Vegas · Jan 6–9, 2027</div>
-    <h1>CES 2027 巡り方マップ</h1>
-    <div class="small">カテゴリを選ぶと、その展示があるホールが地図で光ります。日別ルートに重ねると、その日どこで何を見るかが出ます。</div>
+    <div class="top">
+      <span class="en-cap">Las Vegas · Jan 6–9, 2027</span>
+      <span class="langsw" role="group" aria-label="Language / 言語"><button type="button" data-lang-set="ja" aria-pressed="true">日本語</button><button type="button" data-lang-set="en" aria-pressed="false">English</button></span>
+    </div>
+    <h1><span class="ja">CES 2027 巡り方マップ</span><span class="en">CES 2027 Route Map</span></h1>
+    <div class="small"><span class="ja">カテゴリを選ぶと、その展示があるホールが地図で光ります。日別ルートに重ねると、その日どこで何を見るかが出ます。</span><span class="en">Pick a category and the halls that hold it light up on the map. Overlay it on a daily route to see what to visit where, hour by hour.</span></div>
   </div>
-  <div class="hours" aria-label="展示フロアの時間(現地時間)">
-    <div class="off"><b>1/5 火</b>展示なし・講演のみ</div>
-    <div><b>1/6 水</b>10:00–18:00</div>
-    <div><b>1/7 木</b>9:00–18:00</div>
-    <div><b>1/8 金</b>9:00–18:00</div>
-    <div><b>1/9 土</b>9:00–16:00</div>
+  <div class="hours" aria-label="Show floor hours (local time)">
+    <div class="off"><b><span class="ja">1/5 火</span><span class="en">Jan 5 Tue</span></b><span class="ja">展示なし・講演のみ</span><span class="en">Talks only</span></div>
+    <div><b><span class="ja">1/6 水</span><span class="en">Jan 6 Wed</span></b>10:00–18:00</div>
+    <div><b><span class="ja">1/7 木</span><span class="en">Jan 7 Thu</span></b>9:00–18:00</div>
+    <div><b><span class="ja">1/8 金</span><span class="en">Jan 8 Fri</span></b>9:00–18:00</div>
+    <div><b><span class="ja">1/9 土</span><span class="en">Jan 9 Sat</span></b>9:00–16:00</div>
   </div>
 </header>
 
@@ -68,7 +78,6 @@ a{color:var(--lvcc)}
 .chip[aria-pressed="true"]{background:var(--hi);border-color:var(--hi);color:var(--hi-ink);font-weight:700}
 .chip i{font-style:normal;font-family:var(--display);font-size:14px;margin-left:4px;opacity:.75}
 .explain{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px}
-.explain b{font-weight:700}
 .days{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
 .tl button{display:grid;grid-template-columns:26px 46px 1fr;gap:8px;width:100%;text-align:left;border:0;background:transparent;padding:8px 6px;border-radius:8px;cursor:pointer;align-items:start}
@@ -82,18 +91,18 @@ a{color:var(--lvcc)}
 .rq{display:inline-block;font-size:11px;font-weight:700;line-height:1.5;border:1.5px solid var(--ven);color:var(--ven);border-radius:4px;padding:0 5px;vertical-align:1px;white-space:nowrap}
 .tl .hit{display:block;margin-top:4px;font-size:12.5px;line-height:1.55;padding:3px 8px;border-left:4px solid var(--hi);background:color-mix(in srgb,var(--hi) 16%,var(--surface))}
 .ov{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:7px 10px;cursor:pointer;font-size:13.5px}
-.ov b{background:var(--hi);color:var(--hi-ink);border-radius:999px;padding:1px 10px;margin-left:4px}
+.ov b{-webkit-box-decoration-break:clone;box-decoration-break:clone;background:var(--hi);color:var(--hi-ink);border-radius:999px;padding:1px 10px;margin-left:4px}
 .ovp{border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px;padding:10px;margin-top:-4px}
 .when{margin-top:10px}
 .wr{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:4px 0;border-top:1px dashed var(--line);margin-top:4px}
 </style>
 <section class="main">
   <div class="card" id="side">
-    <div class="seg" role="group" aria-label="探し方">
-      <button type="button" id="m-cat" aria-pressed="true">カテゴリから</button>
-      <button type="button" id="m-day" aria-pressed="false">日別ルート</button>
+    <div class="seg" role="group" aria-label="Mode">
+      <button type="button" id="m-cat" aria-pressed="true"><span class="ja">カテゴリから</span><span class="en">By category</span></button>
+      <button type="button" id="m-day" aria-pressed="false"><span class="ja">日別ルート</span><span class="en">Daily routes</span></button>
     </div>
-    <div id="sidebody"><p class="small">読み込み中…</p></div>
+    <div id="sidebody"><p class="small">…</p></div>
   </div>
 
 <style>
@@ -117,7 +126,7 @@ svg.map{display:block;width:100%;height:auto}
 .map .lp{fill:none;stroke:var(--muted);stroke-width:2;stroke-dasharray:1.5 5;stroke-linecap:round}
 .map .st{font-family:var(--display);font-size:11px;font-weight:700;fill:var(--surface)}
 .map .rt{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round;opacity:.55}
-.map .bd circle{fill:var(--ink)} .map .bd text{fill:var(--surface);font-family:var(--display);font-size:14px;font-weight:700;text-anchor:middle}
+.map .bd text{fill:var(--surface);font-family:var(--display);font-size:14px;font-weight:700;text-anchor:middle}
 .legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--muted);padding:6px 4px 0}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{display:inline-block;width:18px;height:10px;border-radius:2px}
@@ -133,7 +142,7 @@ svg.map{display:block;width:100%;height:auto}
 .bl span b{font-family:var(--display);font-size:13.5px;font-weight:600;color:var(--muted);margin-left:4px}
 </style>
   <div class="card mapcard">
-    <svg class="map" viewBox="0 0 880 690" role="group" aria-label="CES 2027 会場の模式マップ(縮尺は正確ではありません)">
+    <svg class="map" viewBox="0 0 880 690" role="group" aria-label="CES 2027 venue map (schematic, not to scale)">
       <line class="road" x1="118" y1="18" x2="118" y2="672"/><text class="rl" x="100" y="250" transform="rotate(-90 100 250)">LAS VEGAS BLVD(ストリップ)</text>
       <line class="road" x1="492" y1="18" x2="492" y2="380"/><text class="rl" x="484" y="34" text-anchor="end">PARADISE RD</text>
       <line class="road" x1="118" y1="388" x2="862" y2="388"/><text class="rl" x="858" y="406" text-anchor="end">DESERT INN RD</text>
@@ -147,7 +156,7 @@ svg.map{display:block;width:100%;height:auto}
       <g class="v lv" data-v="north" tabindex="0" role="button"><rect x="620" y="40" width="212" height="100" rx="5"/><text x="632" y="66">North Hall</text><text class="s" x="632" y="84">10000–14000番台</text><text class="s" x="632" y="100">AI・ロボット・エネルギー・IoT</text></g>
       <g class="v lv" data-v="plaza" tabindex="0" role="button"><rect x="508" y="150" width="104" height="98" rx="5"/><text x="518" y="176">Central</text><text x="518" y="192">Plaza</text><text class="s" x="518" y="210">屋外 CP番号</text></g>
       <g class="v lv" data-v="central" tabindex="0" role="button"><rect x="620" y="148" width="212" height="100" rx="5"/><text x="632" y="174">Central Hall</text><text class="s" x="632" y="192">20000–28999</text><text class="s" x="632" y="208">ゲーミング・XR・AV</text></g>
-      <g class="v lv" data-v="south12" tabindex="0" role="button"><rect x="620" y="256" width="212" height="58" rx="5"/><text x="632" y="280">South Hall 1・2</text><text class="s" x="632" y="298">30000–36999 デザイン&amp;ソース</text></g>
+      <g class="v lv" data-v="south12" tabindex="0" role="button"><rect x="620" y="256" width="212" height="58" rx="5"/><text x="632" y="280">South Hall 1・2</text><text class="s" x="632" y="298">30000–36999 デザインとソーシング</text></g>
       <g class="v lv" data-v="south3" tabindex="0" role="button"><rect x="620" y="320" width="212" height="50" rx="5"/><text x="632" y="342">South Hall 3</text><text class="s" x="632" y="359">40000–41999 ロボット部品</text></g>
       <g class="v ot" data-v="encore" tabindex="0" role="button"><rect x="138" y="402" width="136" height="56" rx="5"/><text x="148" y="426">Wynn / Encore</text><text class="s" x="148" y="444">スイート展示</text></g>
       <g class="v vn" data-v="vad" tabindex="0" role="button"><rect x="140" y="494" width="112" height="62" rx="5"/><text x="150" y="518">Halls A–D</text><text class="s" x="150" y="536">50000–56999</text></g>
@@ -162,15 +171,15 @@ svg.map{display:block;width:100%;height:auto}
       <text class="rl" x="862" y="682" text-anchor="end">N ↑ 模式図・縮尺不正確</text>
     </svg>
     <div class="legend" id="legend">
-      <span><i style="background:var(--hi)"></i>主な会場</span>
-      <span><i style="background:color-mix(in srgb,var(--hi) 30%,var(--surface));border:1px solid var(--line)"></i>一部あり</span>
-      <span><i style="border-top:3px dashed var(--other);height:0"></i>TX Tech Express(無料)</span>
+      <span><i style="background:var(--hi)"></i><span class="ja">主な会場</span><span class="en">Main venue</span></span>
+      <span><i style="background:color-mix(in srgb,var(--hi) 30%,var(--surface));border:1px solid var(--line)"></i><span class="ja">一部あり</span><span class="en">Some here</span></span>
+      <span><i style="border-top:3px dashed var(--other);height:0"></i><span class="ja">TX Tech Express(無料)</span><span class="en">TX Tech Express (free)</span></span>
       <span><i style="border-top:3px dotted var(--muted);height:0"></i>L Vegas Loop</span>
-      <span>M モノレール駅</span>
-      <span>黒丸の数字 = 日別ルートの順番</span>
+      <span><span class="ja">M モノレール駅</span><span class="en">M Monorail station</span></span>
+      <span><span class="ja">黒丸の数字 = 日別ルートの順番</span><span class="en">Black pills = order on the daily route</span></span>
     </div>
   </div>
-  <div class="card vd" id="vd"><p class="small">ホールを押すと、ブース番号帯・注目ブース・セッションが出ます。</p></div>
+  <div class="card vd" id="vd"><p class="small">…</p></div>
 </section>
 
 <style>
@@ -184,13 +193,17 @@ svg.map{display:block;width:100%;height:auto}
 .ev{columns:2 300px;column-gap:28px;margin:8px 0 0;padding:0;list-style:none;font-size:13.5px}
 .ev li{break-inside:avoid;padding:3px 0;border-bottom:1px dashed var(--line)}
 .ev b{font-family:var(--display);font-size:15px;font-weight:600;margin-right:6px;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{text-align:left;font-size:12px;color:var(--muted);font-weight:700;border-bottom:1px solid var(--line);padding:6px 8px;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:middle}
 </style>
 <section class="card rsv" id="yoyaku">
-  <h2>事前予約・チケットが要るもの</h2>
-  <p class="small" style="margin:0">ルートの中で、バッジだけでは入れないもの・先に手続きが要るものです。リンクは公式ページか主催者の申込ページです。</p>
+  <h2><span class="ja">事前予約・チケットが要るもの</span><span class="en">What needs booking or a ticket</span></h2>
+  <p class="small" style="margin:0"><span class="ja">ルートの中で、バッジだけでは入れないもの・先に手続きが要るものです。リンクは公式ページか主催者の申込ページです。</span><span class="en">Stops on the routes that a badge alone does not cover, or that need a step in advance. Links go to official pages or the organizer's sign-up page.</span></p>
   <div class="tw"><table>
-    <thead><tr><th>何を</th><th>いつ・どうやって</th><th>リンク</th></tr></thead>
-    <tbody>
+    <thead><tr><th><span class="ja">何を</span><span class="en">What</span></th><th><span class="ja">いつ・どうやって</span><span class="en">When and how</span></th><th><span class="ja">リンク</span><span class="en">Links</span></th></tr></thead>
+    <tbody class="ja">
     <tr><td>CES 参加登録(バッジ)</td><td>全員必須。スタンダードパスは12月以降 $349。18歳以上の業界関係者が対象で、審査があります。バッジは空港やホテルの受取所で、会場に入る前に本人が受け取ります(写真付き身分証と登録確認が必要)。</td><td><a href="https://www.ces.tech/attendee-guides/registration-information/">登録案内(公式)</a><a href="https://www.ces.tech/Logistics/Badge-Pickup.aspx">バッジ受取場所(公式)</a></td></tr>
     <tr><td>Lenovo 基調講演(Sphere、1/6 17:00)</td><td>バッジとは別に券が必要。ネット予約ではなく、会場の配布所でバッジをスキャンして受け取る先着制(1人1枚、譲渡不可)。1/6 は LVCC West Hall W4 で 10:30–13:30、Venetian で 10:30–12:00。1/5 は ARIA で 11:00–13:00。Sphere では配りません。大きなバッグやノートPCは持ち込めません。</td><td><a href="https://www.ces.tech/attendee-guides/lenovo-keynote/">券の配布案内(公式)</a><a href="https://www.lenovo.com/us/en/events/techworld/">Lenovo の事前登録ページ</a><a href="https://live.ces.tech/">取れなかったら配信</a></td></tr>
     <tr><td>W219 のロボティクス・トラック(1/6 13:00〜)</td><td>「Humanoids Enter the Workforce」「Autonomous Mobile Robots」など W219 のセッションはプレミアムパス、またはトラックの追加購入が必要。W232 の各セッションと基調講演はスタンダードで入れます(先着順)。</td><td><a href="https://www.ces.tech/attendee-guides/registration-information/">パスの種類と追加(公式)</a><a href="https://www.ces.tech/schedule/humanoids-enter-the-workforce/">セッションのページ</a></td></tr>
@@ -198,24 +211,32 @@ svg.map{display:block;width:100%;height:auto}
     <tr><td>Boston Dynamics(Encore ENC 40)ほかスイート・会議室の展示</td><td>TARS(N216)、Hengli(W313)、Intel や Micron などのスイートも同様に、入室が予約制のことがあります。申込ページは確認できませんでした。公式ディレクトリの各社ページか、各社サイトから事前に問い合わせてください。</td><td><a href="https://exhibitors.ces.tech/">出展者ディレクトリ(公式)</a><a href="https://bostondynamics.com/">Boston Dynamics</a></td></tr>
     <tr><td>CES Foundry のセッション(Fontainebleau)</td><td>「Physical AI From Concept to Production」(1/6 11:10)は必要なパスを確認できませんでした。セッションのページで確認してください。</td><td><a href="https://www.ces.tech/schedule/physical-ai-from-concept-to-production-presented-by-nvidia/">セッションのページ</a></td></tr>
     </tbody>
+    <tbody class="en">
+    <tr><td>CES registration (badge)</td><td>Required for everyone. The Standard Pass is $349 from December. CES is for industry professionals aged 18 and over, and registrations are reviewed. Pick up your own badge at an airport or hotel location before going to a venue (photo ID and registration confirmation needed).</td><td><a href="https://www.ces.tech/attendee-guides/registration-information/">Registration information (official)</a><a href="https://www.ces.tech/Logistics/Badge-Pickup.aspx">Badge pickup locations (official)</a></td></tr>
+    <tr><td>Lenovo keynote (Sphere, Jan 6, 5:00 PM)</td><td>Needs a ticket on top of your badge. No online booking: scan your badge at a distribution desk, first come, first served (one per badge, non-transferable). Jan 6: LVCC West Hall W4, 10:30 AM–1:30 PM, and the Venetian, 10:30 AM–12:00 PM. Jan 5: ARIA, 11:00 AM–1:00 PM. No tickets at Sphere. Large bags and laptops are not allowed in.</td><td><a href="https://www.ces.tech/attendee-guides/lenovo-keynote/">Ticket distribution (official)</a><a href="https://www.lenovo.com/us/en/events/techworld/">Lenovo interest sign-up</a><a href="https://live.ces.tech/">Livestream if you miss out</a></td></tr>
+    <tr><td>Robotics track in W219 (Jan 6 from 1:00 PM)</td><td>W219 sessions such as "Humanoids Enter the Workforce" and "Autonomous Mobile Robots" need a Premium Pass or the track add-on. W232 sessions and keynotes are open to the Standard Pass, first come, first served.</td><td><a href="https://www.ces.tech/attendee-guides/registration-information/">Pass types and add-ons (official)</a><a href="https://www.ces.tech/schedule/humanoids-enter-the-workforce/">Session page</a></td></tr>
+    <tr><td>Official guided tour "The Next Wave of Physical AI"</td><td>An LVCC version and a Venetian version, 1.5 hours each. Places are limited and advance sign-up is recommended, by email to CEStours@cta.tech. Ask for prices and times.</td><td><a href="https://www.ces.tech/explore-ces/show-floor-tours/">Show Floor Tours (official)</a></td></tr>
+    <tr><td>Boston Dynamics (Encore ENC 40) and other suite or meeting-room exhibits</td><td>TARS (N216), Hengli (W313) and the Intel and Micron suites may also be by appointment. No booking page was found. Contact each company through its page in the official directory or its own site beforehand.</td><td><a href="https://exhibitors.ces.tech/">Exhibitor directory (official)</a><a href="https://bostondynamics.com/">Boston Dynamics</a></td></tr>
+    <tr><td>CES Foundry sessions (Fontainebleau)</td><td>The pass needed for "Physical AI From Concept to Production" (Jan 6, 11:10 AM) could not be confirmed. Check the session page.</td><td><a href="https://www.ces.tech/schedule/physical-ai-from-concept-to-production-presented-by-nvidia/">Session page</a></td></tr>
+    </tbody>
   </table></div>
-  <h3>閉場後のサイドイベント(主催者ページで要登録)</h3>
-  <p class="small" style="margin:2px 0 0">btrax の記事に載っている15本です。時刻は現地時間。会場・参加条件(招待制・有料など)は各ページで確認してください。</p>
+  <h3><span class="ja">閉場後のサイドイベント(主催者ページで要登録)</span><span class="en">After-hours side events (register on the organizer's page)</span></h3>
+  <p class="small" style="margin:2px 0 0"><span class="ja">btrax の記事に載っている15本です。時刻は現地時間。会場・参加条件(招待制・有料など)は各ページで確認してください。</span><span class="en">The 15 events listed in the btrax article. Times are local. Check each page for the venue and conditions (invite-only, paid and so on).</span></p>
   <ul class="ev">
     <li><b>1/6 17:00</b><a href="https://www.eventbrite.com/e/silicon-dragon-ces-2027-tickets-2004082065406">Silicon Dragon CES 2027</a></li>
     <li><b>1/6 17:30</b><a href="https://2027pghtechtailgate.eventbrite.com/">Pittsburgh Tech Tailgate</a></li>
     <li><b>1/6 17:30</b><a href="https://cespartylist.com/event/growlink-2027-ces-forum-and-global-tech-entrepreneurs-dinner/">Growlink Forum &amp; Dinner</a></li>
-    <li><b>1/6 18:00</b><a href="https://luma.com/embodied-hgei">Physical AI × Hardware Founders Mixer</a>(Embodied Collective)</li>
+    <li><b>1/6 18:00</b><a href="https://luma.com/embodied-hgei">Physical AI × Hardware Founders Mixer</a> (Embodied Collective)</li>
     <li><b>1/6 18:30</b><a href="https://cespartylist.com/event/an-informal-party-to-rock-ces-2027/">An Informal Party to Rock CES</a></li>
-    <li><b>1/6 18:40</b><a href="https://luma.com/wie4u2qq">CES After Hours</a>(GeekPark)</li>
-    <li><b>1/6 未定</b><a href="https://www.instagram.com/p/DgeivkwByt5/">PaXini GEEN Networking Night</a></li>
+    <li><b>1/6 18:40</b><a href="https://luma.com/wie4u2qq">CES After Hours</a> (GeekPark)</li>
+    <li><b>1/6 TBD</b><a href="https://www.instagram.com/p/DgeivkwByt5/">PaXini GEEN Networking Night</a></li>
     <li><b>1/7 7:30</b><a href="https://whogoes.co/blog/ces-2027-side-events">Hardware Leaders' Breakfast</a></li>
     <li><b>1/7 13:00</b><a href="https://cespartylist.com/event/global-hardware-festival-las-vegas-2027/">Global Hardware Festival</a></li>
     <li><b>1/7 18:00</b><a href="https://cespartylist.com/event/south-asians-in-physical-ai-ces-2027/">South Asians in Physical AI</a></li>
-    <li><b>1/7 19:00</b><a href="https://luma.com/founders-friends-ces-2027">Founders + Friends</a>(MistyWest)</li>
+    <li><b>1/7 19:00</b><a href="https://luma.com/founders-friends-ces-2027">Founders + Friends</a> (MistyWest)</li>
     <li><b>1/7–9</b><a href="https://luma.com/bayarea-gmuj">VIP Robotics &amp; Embodied AI Executive Tour</a></li>
     <li><b>1/8 8:00</b><a href="https://whogoes.co/blog/ces-2027-side-events">Physical &amp; Digital Breakfast</a></li>
-    <li><b>1/8 15:00</b><a href="https://luma.com/ces27">CES 2027 Afterparty &amp; Demo Day</a>(EPIC Connector)</li>
+    <li><b>1/8 15:00</b><a href="https://luma.com/ces27">CES 2027 Afterparty &amp; Demo Day</a> (EPIC Connector)</li>
     <li><b>1/8 19:30</b><a href="https://luma.com/090sm79h">Beyond Borders: Deep Tech Go-Global Night</a></li>
   </ul>
 </section>
@@ -226,25 +247,22 @@ svg.map{display:block;width:100%;height:auto}
 .tbtools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #q{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px;width:220px;max-width:100%}
 .lnk{border:0;background:none;color:var(--lvcc);text-decoration:underline;cursor:pointer;padding:0;font-size:13px}
-.tw{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:13.5px}
-th{text-align:left;font-size:12px;color:var(--muted);font-weight:700;border-bottom:1px solid var(--line);padding:6px 8px;white-space:nowrap}
-td{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:middle}
 td.bn{font-family:var(--display);font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
 td.ck{width:34px} td.ck input{width:18px;height:18px;accent-color:var(--lvcc)}
 tr.done td:not(.ck){opacity:.45;text-decoration:line-through}
 .vbtn{border:0;background:none;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.msub{display:none}
 </style>
 <section class="card">
   <div class="tbhead">
-    <h2>ブース一覧 <span class="small" id="cnt"></span></h2>
+    <h2><span class="ja">ブース一覧</span><span class="en">Booth list</span> <span class="small" id="cnt"></span></h2>
     <div class="tbtools">
-      <label class="small" for="q">検索</label><input id="q" type="search" placeholder="企業名・ブース番号" autocomplete="off">
-      <button type="button" class="lnk" id="clr">絞り込みを解除</button>
+      <label class="small" for="q"><span class="ja">検索</span><span class="en">Search</span></label><input id="q" type="search" autocomplete="off">
+      <button type="button" class="lnk" id="clr"><span class="ja">絞り込みを解除</span><span class="en">Clear filters</span></button>
     </div>
   </div>
-  <div class="tw"><table><thead><tr><th>済</th><th>企業</th><th class="cc">分類</th><th>会場</th><th>ブース</th></tr></thead><tbody id="tb"></tbody></table></div>
-  <p class="small" style="margin:10px 0 0">「済」のチェックはこのブラウザにだけ保存されます。ブース番号は各出典の掲載時点のもので、変更されることがあります。当日は公式の出展者ディレクトリ(exhibitors.ces.tech)で確認してください。</p>
+  <div class="tw"><table><thead><tr><th><span class="ja">済</span><span class="en">Done</span></th><th><span class="ja">企業</span><span class="en">Company</span></th><th class="cc"><span class="ja">分類</span><span class="en">Category</span></th><th><span class="ja">会場</span><span class="en">Venue</span></th><th><span class="ja">ブース</span><span class="en">Booth</span></th></tr></thead><tbody id="tb"></tbody></table></div>
+  <p class="small" style="margin:10px 0 0"><span class="ja">「済」のチェックはこのブラウザにだけ保存されます。ブース番号は各出典の掲載時点のもので、変更されることがあります。当日は公式の出展者ディレクトリ(exhibitors.ces.tech)で確認してください。</span><span class="en">Checks are saved in this browser only. Booth numbers are as listed in each source and can change. Confirm on the day in the official exhibitor directory (exhibitors.ces.tech).</span></p>
 </section>
 
 <style>
@@ -258,8 +276,8 @@ tr.done td:not(.ck){opacity:.45;text-decoration:line-through}
 </style>
 <section class="two">
   <div class="card">
-    <h2>会場間の移動</h2>
-    <ul>
+    <h2><span class="ja">会場間の移動</span><span class="en">Getting between venues</span></h2>
+    <ul class="ja">
       <li><b>LVCC ⇔ Venetian</b> は無料の Tech Express(Route 9)。LVCC側は Central Plaza のモノレール駅そば、Venetian側は Sands Ave 沿いの Expo 前。</li>
       <li><b>モノレール</b>は LVCC に直結。Venetian Expo には停まりません。</li>
       <li><b>Vegas Loop</b>(地下トンネル)は LVCC 内の West・Central・South を結び、Encore / Resorts World / Westgate へは少額の運賃。</li>
@@ -268,10 +286,19 @@ tr.done td:not(.ck){opacity:.45;text-decoration:line-through}
       <li>キャンパスをまたぐ移動は1回30〜40分を見込み、1日1キャンパスで組むのが基本。</li>
       <li>North Hall と South Hall は屋内のコンコースでつながっています。</li>
     </ul>
+    <ul class="en">
+      <li><b>LVCC ⇔ Venetian</b>: the free Tech Express (Route 9). At LVCC it leaves from Central Plaza near the Monorail station; at the Venetian, from the curb on Sands Ave in front of the Expo.</li>
+      <li>The <b>Monorail</b> stops at LVCC. It does not serve the Venetian Expo.</li>
+      <li><b>Vegas Loop</b> (underground) links West, Central and South inside LVCC, and reaches Encore, Resorts World and Westgate for a small fare.</li>
+      <li>For <b>Fontainebleau</b>, the official advice is to get to West Hall and walk.</li>
+      <li><b>C Space (ARIA)</b>: Route 7 shuttle, Wednesday to Friday.</li>
+      <li>Allow 30–40 minutes for each move between campuses, and plan one campus per day.</li>
+      <li>North Hall and South Hall are joined by an indoor concourse.</li>
+    </ul>
   </div>
   <div class="card">
-    <h2>このガイドの前提</h2>
-    <ul>
+    <h2><span class="ja">このガイドの前提</span><span class="en">What this guide is based on</span></h2>
+    <ul class="ja">
       <li>フィジカルAI 67社の分類とブースは btrax の記事(元データは Embodied Collective のガイド)によります。記事の結論は「まず North Hall で身体、次に South Hall 3 で手とデータ」。</li>
       <li>公式カテゴリとブース番号帯は CTA の会場マップ(2026年9月29日時点)。Venetian のカテゴリは Halls A–D と Hall G の区別が公式マップにないため、A–D を主としています。</li>
       <li>出展社数は Exposheet の集計(2026年12月15日時点)。</li>
@@ -279,30 +306,37 @@ tr.done td:not(.ck){opacity:.45;text-decoration:line-through}
       <li>Waymo 基調講演は 1/5 18:30 としています(10月時点では 1/6 13:00 とする報道もありました)。</li>
       <li>「Humanoid Robots: Industrialization, Not Choreography」は btrax の記事では 1/5 10:00 ですが、公式スケジュールでその枠は「Trends to Watch」のため、別の集計に合わせて 1/6 10:00 としています。</li>
     </ul>
+    <ul class="en">
+      <li>The 67 physical AI companies, their grouping and booths come from the btrax article (source data: the Embodied Collective guide). Its advice: see the bodies in North Hall first, then the hands and data in South Hall 3.</li>
+      <li>Official categories and booth ranges are from CTA's venue maps (as of Sep 29, 2026). The official map does not split Venetian categories between Halls A–D and Hall G, so A–D is treated as the main venue.</li>
+      <li>Exhibitor counts are Exposheet's tally (as of Dec 15, 2026).</li>
+      <li>The daily routes are suggestions built from the above. Times are approximate; confirm session times and rooms in the official schedule.</li>
+      <li>The Waymo keynote is shown as Jan 5, 6:30 PM (some October reports said Jan 6, 1:00 PM).</li>
+      <li>"Humanoid Robots: Industrialization, Not Choreography" is Jan 5, 10:00 in the btrax article, but the official schedule has "Trends to Watch" in that slot, so it is shown as Jan 6, 10:00 following another listing.</li>
+    </ul>
   </div>
 </section>
-<p class="src">出典:
+<p class="src"><span class="ja">出典:</span><span class="en">Sources:</span>
 <a href="https://blog.btrax.com/jp/ces-2027-physical-ai">btrax「CES 2027 フィジカルAI」</a>
-<a href="https://www.ces.tech/media/1kqatmqa/lvcc-map-ces-2027.pdf">CES公式 LVCCマップ</a>
-<a href="https://www.ces.tech/media/nc4b3iqn/venetian-map-ces2027.pdf">CES公式 Venetianマップ</a>
+<a href="https://www.ces.tech/media/1kqatmqa/lvcc-map-ces-2027.pdf">CES LVCC map</a>
+<a href="https://www.ces.tech/media/nc4b3iqn/venetian-map-ces2027.pdf">CES Venetian map</a>
 <a href="https://www.ces.tech/media/t5cjuely/ces-2027-trends-to-watch-ai.pdf">CES Trends to Watch: AI</a>
-<a href="https://www.ces.tech/schedule/">CES公式スケジュール</a>
-<a href="https://www.ces.tech/attendee-guides/transportation/">CES公式 交通案内</a>
-<a href="https://exposheet.com/blog/ces-2027-exhibitor-list-analysis">Exposheet 出展社分析</a>
+<a href="https://www.ces.tech/schedule/">CES schedule</a>
+<a href="https://www.ces.tech/attendee-guides/transportation/">CES transportation</a>
+<a href="https://exposheet.com/blog/ces-2027-exhibitor-list-analysis">Exposheet</a>
 <a href="https://citywide.tv/ces-2027-guide/">Citywide CES 2027 Guide</a>
 </p>
 </div>
 
 <style>
-.msub{display:none}
 @media (max-width:860px){
-  body{font-size:15px}
   .wrap{padding:12px 12px 48px;gap:14px}
   .card{padding:14px 12px}
   .head h1{font-size:22px}
   .head{gap:8px}
   .hours{flex-wrap:nowrap;overflow-x:auto;margin:0 -12px;padding:0 12px 4px;width:calc(100% + 24px);scrollbar-width:none}
   .hours div{flex:none}
+  .langsw button{padding:6px 14px}
   .main{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"map" "side" "vd";gap:12px}
   .mapcard{margin:0 -12px;border-radius:0 0 12px 12px;border-width:0 0 1px;padding:4px 6px 2px;box-shadow:0 6px 14px -10px rgba(0,0,0,.45)}
   #legend{display:none}
@@ -337,35 +371,51 @@ tr.done td:not(.ck){opacity:.45;text-decoration:line-through}
 @media (max-width:860px) and (min-height:540px){.mapcard{position:sticky;top:0;z-index:5}}
 </style>
 <script>
+let lang=document.documentElement.getAttribute('data-lang')==='en'?'en':'ja';
+const L=(ja,en)=>lang==='en'?en:ja;
+const P=o=>o==null?'':typeof o==='string'?o:(o[lang]||o.ja);
 const V={
  west:{n:'LVCC West Hall',b:'3000–7999',cnt:212,cats:['Vehicle Tech & Advanced Mobility'],bp:[300,50],
-  tip:'自動運転・車載AI・建機/農機まで、モビリティが丸ごと入るホール。Level 2 の W216–W232 がカンファレンス会場で、ロボット系セッションは W219 と W232 に集中します。Fontainebleau へ歩く起点でもあります。'},
- north:{n:'LVCC North Hall',b:'10000–14000番台(掲載ブースからの目安)',cnt:326,cats:['Enterprise/AI','Energy','IoT Infrastructure','Micromobility'],bp:[620,40],
-  tip:'ヒューマノイドの本丸。記事が挙げる注目75ブースのうち40がここ。13300番台に中国勢のヒューマノイドが数通路かたまり、12000番台にハンド・触覚、10000〜11000番台に Agility や日立・Siemens が並びます。Level 2 の N255–N262 でセッション。'},
- plaza:{n:'LVCC Central Plaza(屋外)',b:'CP100–CP999',cats:['屋外展示'],bp:[508,150],
-  tip:'Central Hall 前の屋外エリア。Venetian 行き Tech Express の乗り場、モノレール駅、Vegas Loop の駅が集まる乗り換え地点です。チップ・プラットフォーム系の大型ブースは Central Hall とこの Plaza にあります(番号は公式ディレクトリで確認)。'},
+  tip:{ja:'自動運転・車載AI・建機/農機まで、モビリティが丸ごと入るホール。Level 2 の W216–W232 がカンファレンス会場で、ロボット系セッションは W219 と W232 に集中します。Fontainebleau へ歩く起点でもあります。',
+   en:'All of mobility in one hall: autonomous driving, in-vehicle AI, construction and farm machinery. Conference rooms W216–W232 are on Level 2, and robotics sessions cluster in W219 and W232. Also the starting point for the walk to Fontainebleau.'}},
+ north:{n:'LVCC North Hall',b:{ja:'10000–14000番台(掲載ブースからの目安)',en:'approx. 10000s–14000s (from listed booths)'},cnt:326,cats:['Enterprise/AI','Energy','IoT Infrastructure','Micromobility'],bp:[620,40],
+  tip:{ja:'ヒューマノイドの本丸。記事が挙げる注目75ブースのうち40がここ。13300番台に中国勢のヒューマノイドが数通路かたまり、12000番台にハンド・触覚、10000〜11000番台に Agility や日立・Siemens が並びます。Level 2 の N255–N262 でセッション。',
+   en:'The home of humanoids: 40 of the article\'s 75 notable booths are here. Chinese humanoid makers fill several aisles in the 13300s, hands and tactile sensing sit in the 12000s, and Agility, Hitachi and Siemens are in the 10000s–11000s. Sessions on Level 2, N255–N262.'}},
+ plaza:{n:{ja:'LVCC Central Plaza(屋外)',en:'LVCC Central Plaza (outdoor)'},b:'CP100–CP999',cats:[{ja:'屋外展示',en:'Outdoor exhibits'}],bp:[508,150],
+  tip:{ja:'Central Hall 前の屋外エリア。Venetian 行き Tech Express の乗り場、モノレール駅、Vegas Loop の駅が集まる乗り換え地点です。チップ・プラットフォーム系の大型ブースは Central Hall とこの Plaza にあります(番号は公式ディレクトリで確認)。',
+   en:'Outdoor area in front of Central Hall and the transfer point: Tech Express to the Venetian, the Monorail station and a Vegas Loop station. Large chip and platform booths are in Central Hall and this plaza (check numbers in the official directory).'}},
  central:{n:'LVCC Central Hall',b:'20000–28999',cnt:269,cats:['Gaming','XR','Audio/Video'],bp:[620,148],
-  tip:'大手ブランドと映像・エンタメ体験のホール。North Hall との間の Grand Lobby に CTA Stage と飲食があります。'},
- south12:{n:'LVCC South Hall 1・2',b:'30000–36999',cnt:737,cats:['Accessories','Design & Source','Global Pavilions'],bp:[620,256],
-  tip:'設計・調達・製造受託とアクセサリー。South 1 は中国企業が約73%、South 2 も過半。部品の調達先や量産パートナーを探すならここ。出展社数は South 1 の261社と South 2 の476社の合計です。'},
+  tip:{ja:'大手ブランドと映像・エンタメ体験のホール。North Hall との間の Grand Lobby に CTA Stage と飲食があります。',
+   en:'Major brands and video and entertainment experiences. The Grand Lobby between North and Central has the CTA Stage and food.'}},
+ south12:{n:{ja:'LVCC South Hall 1・2',en:'LVCC South Hall 1–2'},b:'30000–36999',cnt:737,cats:['Accessories','Design & Source','Global Pavilions'],bp:[620,256],
+  tip:{ja:'設計・調達・製造受託とアクセサリー。South 1 は中国企業が約73%、South 2 も過半。部品の調達先や量産パートナーを探すならここ。出展社数は South 1 の261社と South 2 の476社の合計です。',
+   en:'Design, sourcing, contract manufacturing and accessories. South 1 is about 73% Chinese companies and South 2 more than half. The place to look for component suppliers and production partners. The count adds South 1 (261) and South 2 (476).'}},
  south3:{n:'LVCC South Hall 3',b:'40000–41999',cnt:147,cats:['Robotics & Components'],bp:[620,320],
-  tip:'今回新設の「ロボットの部品と製造」ゾーン。ハンド、触覚センサー、学習データ、基盤モデルのチームが集まり、注目75ブースのうち22がここ。North Hall で身体を見たあとに来ると差が分かります。'},
- font:{n:'Fontainebleau(CES Foundry)',b:'FB-番号・ボールルーム名',cats:['AI','量子'],bp:[138,40],
-  tip:'AIと量子に絞った CES Foundry の会場。開いているのは 1/6〜1/8 だけで、土曜は閉まります。1/6 11:10 の「Physical AI From Concept to Production」は Azure Ballroom。'},
- encore:{n:'Wynn / Encore',b:'ENC 番号(ホスピタリティスイート)',cats:['スイート展示'],bp:[138,402],
-  tip:'展示フロアではなくスイート形式。Boston Dynamics は ENC 40。スイートは予約制のことが多いので、行く前に入室条件を確認してください。LVCC からは Vegas Loop の Encore 駅が近道です。'},
- vad:{n:'Venetian Expo Halls A–D(Level 2)',b:'50000–56999',cnt:818,cats:['Smart Home','Digital Health','Lifestyle','Food Tech','Global Pavilions'],bp:[140,494],
-  tip:'スマートホームとデジタルヘルスの中心。Innovation Awards Showcase(50243)を最初に見ると、会期全体の受賞製品を一度に確認できます。韓国238・中国201・米国191社。'},
- vg:{n:'Venetian Expo Hall G(Eureka Park)',b:'60000–63999',cnt:1163,cats:['Eureka Park(スタートアップ)','Global Pavilions'],bp:[258,494],
-  tip:'出展社数が最も多いホール(全体の約4分の1)。国別パビリオンが並ぶスタートアップエリアで、韓国337・米国244・フランス119・中国96社。通路が狭く混むので午前が歩きやすいです。'},
- vtower:{n:'Venetian 上層階・Palazzo Ballroom',b:'Level 3–5・タワースイート',cats:['基調講演','半導体のスイート展示'],bp:[140,562],
-  tip:'基調講演は Level 5 の Palazzo Ballroom、カンファレンスは Level 4。Intel(Level 4)、Marvell(Level 3)、Micron(Venetian Tower)、SK hynix などはスイートやボールルームで展示します。'},
- sphere:{n:'Sphere',b:'—',cats:['基調講演'],bp:[398,506],
-  tip:'1/6 17:00 の Lenovo 基調講演の会場。CES の登録承認を受けた来場者が対象で、入場方法は別途案内されます。'},
- cspace:{n:'C Space(ARIA・Vdara・Cosmopolitan・Park MGM)',b:'—',cats:['広告','エンターテインメント','コンテンツ'],bp:[140,634],
-  tip:'広告・メディア・コンテンツ事業者の商談キャンパス。技術展示を見る目的なら優先度は低めです。Route 7 のシャトルは水〜金。'}
+  tip:{ja:'今回新設の「ロボットの部品と製造」ゾーン。ハンド、触覚センサー、学習データ、基盤モデルのチームが集まり、注目75ブースのうち22がここ。North Hall で身体を見たあとに来ると差が分かります。',
+   en:'The new zone for robot components and manufacturing: hands, tactile sensors, training data and foundation-model teams. 22 of the 75 notable booths are here. Come after seeing the bodies in North Hall and the contrast is clear.'}},
+ font:{n:{ja:'Fontainebleau(CES Foundry)',en:'Fontainebleau (CES Foundry)'},b:{ja:'FB-番号・ボールルーム名',en:'FB numbers, ballroom names'},cats:['AI',{ja:'量子',en:'Quantum'}],bp:[138,40],
+  tip:{ja:'AIと量子に絞った CES Foundry の会場。開いているのは 1/6〜1/8 だけで、土曜は閉まります。1/6 11:10 の「Physical AI From Concept to Production」は Azure Ballroom。',
+   en:'Venue of CES Foundry, focused on AI and quantum. Open Jan 6–8 only and closed on Saturday. "Physical AI From Concept to Production" (Jan 6, 11:10) is in the Azure Ballroom.'}},
+ encore:{n:'Wynn / Encore',b:{ja:'ENC 番号(ホスピタリティスイート)',en:'ENC numbers (hospitality suites)'},cats:[{ja:'スイート展示',en:'Suite exhibits'}],bp:[138,402],
+  tip:{ja:'展示フロアではなくスイート形式。Boston Dynamics は ENC 40。スイートは予約制のことが多いので、行く前に入室条件を確認してください。LVCC からは Vegas Loop の Encore 駅が近道です。',
+   en:'Suites, not a show floor. Boston Dynamics is in ENC 40. Suites are often by appointment, so check access before you go. From LVCC, the Vegas Loop Encore station is the shortcut.'}},
+ vad:{n:{ja:'Venetian Expo Halls A–D(Level 2)',en:'Venetian Expo Halls A–D (Level 2)'},b:'50000–56999',cnt:818,cats:['Smart Home','Digital Health','Lifestyle','Food Tech','Global Pavilions'],bp:[140,494],
+  tip:{ja:'スマートホームとデジタルヘルスの中心。Innovation Awards Showcase(50243)を最初に見ると、会期全体の受賞製品を一度に確認できます。韓国238・中国201・米国191社。',
+   en:'Center of smart home and digital health. Start at the Innovation Awards Showcase (50243) to see the award winners in one place. Korea 238, China 201, US 191 exhibitors.'}},
+ vg:{n:{ja:'Venetian Expo Hall G(Eureka Park)',en:'Venetian Expo Hall G (Eureka Park)'},b:'60000–63999',cnt:1163,cats:[{ja:'Eureka Park(スタートアップ)',en:'Eureka Park (startups)'},'Global Pavilions'],bp:[258,494],
+  tip:{ja:'出展社数が最も多いホール(全体の約4分の1)。国別パビリオンが並ぶスタートアップエリアで、韓国337・米国244・フランス119・中国96社。通路が狭く混むので午前が歩きやすいです。',
+   en:'The largest hall by exhibitor count, about a quarter of the show. A startup area lined with country pavilions: Korea 337, US 244, France 119, China 96. Aisles are narrow, so mornings are easier.'}},
+ vtower:{n:{ja:'Venetian 上層階・Palazzo Ballroom',en:'Venetian upper levels / Palazzo Ballroom'},b:{ja:'Level 3–5・タワースイート',en:'Levels 3–5, tower suites'},cats:[{ja:'基調講演',en:'Keynotes'},{ja:'半導体のスイート展示',en:'Chip-maker suites'}],bp:[140,562],
+  tip:{ja:'基調講演は Level 5 の Palazzo Ballroom、カンファレンスは Level 4。Intel(Level 4)、Marvell(Level 3)、Micron(Venetian Tower)、SK hynix などはスイートやボールルームで展示します。',
+   en:'Keynotes are in the Palazzo Ballroom on Level 5 and conference sessions on Level 4. Intel (Level 4), Marvell (Level 3), Micron (Venetian Tower) and SK hynix exhibit in suites and ballrooms.'}},
+ sphere:{n:'Sphere',b:'—',cats:[{ja:'基調講演',en:'Keynote'}],bp:[398,506],
+  tip:{ja:'1/6 17:00 の Lenovo 基調講演の会場。CES の登録承認を受けた来場者が対象で、バッジとは別に券が必要です。',
+   en:'Venue of the Lenovo keynote on Jan 6 at 5:00 PM. For approved CES registrants, and a separate ticket is required.'}},
+ cspace:{n:{ja:'C Space(ARIA・Vdara・Cosmopolitan・Park MGM)',en:'C Space (ARIA, Vdara, Cosmopolitan, Park MGM)'},b:'—',cats:[{ja:'広告',en:'Advertising'},{ja:'エンターテインメント',en:'Entertainment'},{ja:'コンテンツ',en:'Content'}],bp:[140,634],
+  tip:{ja:'広告・メディア・コンテンツ事業者の商談キャンパス。技術展示を見る目的なら優先度は低めです。Route 7 のシャトルは水〜金。',
+   en:'The deal-making campus for advertising, media and content companies. Lower priority if you are here for technology exhibits. The Route 7 shuttle runs Wednesday to Friday.'}}
 };
-const CAT={hum:'ヒューマノイド',brain:'頭脳・基盤モデル',data:'学習データ',hand:'ハンド・触覚・アクチュエータ',ai:'AI・エンタープライズ',chip:'半導体・コンピュート',mob:'モビリティ・車載AI'};
+const CATS={hum:{ja:'ヒューマノイド',en:'Humanoids'},brain:{ja:'頭脳・基盤モデル',en:'Brains / foundation models'},data:{ja:'学習データ',en:'Training data'},hand:{ja:'ハンド・触覚・アクチュエータ',en:'Hands, tactile, actuators'},ai:{ja:'AI・エンタープライズ',en:'AI / enterprise'},chip:{ja:'半導体・コンピュート',en:'Chips / compute'},mob:{ja:'モビリティ・車載AI',en:'Mobility / in-vehicle AI'}};
 const B=[];
 const add=(c,v,s)=>s.split(';').forEach(x=>{const[n,b]=x.split('|');B.push({n:n.trim(),c,v,b:(b||'').trim()})});
 add('hum','north','Unitree|13331;AgiBot|13322;Booster Robotics|13338;EngineAI|13335;Vbot|13326;RoboParty|13039;LimX Dynamics|12913;MagicLab|12921;Realbotix|12734;Galbot|12516;UniX AI|12506;Noetix|12335;DEEP Robotics|12320;NEURA Robotics|11522;KEENON|10931;Youibot|10738;Beijing Humanoid Robot Innovation Center|10535;PNDbotics|10526;Fourier|10508;Agility Robotics|10502;BXI Robotics|10126;Dexmate|10108;TARS|会議室 N216');
@@ -387,115 +437,127 @@ add('mob','west','Waymo|3741;Red Hat|4777;SoundHound AI|6409;Cerence AI|6829');
 add('chip','west','Qualcomm|4901;Synopsys|6601');
 add('chip','plaza','AMD|Central Hall / Plaza;MediaTek|Central Hall / Plaza;NXP Semiconductors|Central Hall / Plaza;Alibaba Cloud|Central Hall / Plaza');
 add('chip','vtower','Intel|Venetian Level 4;Marvell|Venetian Level 3;Micron|Venetian Tower;SK hynix|Venetian(複数)');
-B.forEach((x,i)=>x.id=x.n.replace(/\W+/g,'-').toLowerCase());
+B.forEach(x=>x.id=x.n.replace(/\W+/g,'-').toLowerCase());
+const bx=b=>lang==='en'?b.replace('会議室','Mtg Rm').replace('(複数)',' (multiple)').replace('(South 2)',' (South 2)'):b;
 
 const OFF=[
- {k:'o-mob',l:'モビリティ・自動運転',p:['west'],s:[],d:'公式カテゴリ「Vehicle Tech & Advanced Mobility」。West Hall がまるごとこの分野です。'},
- {k:'o-ai',l:'エンタープライズ / AI',p:['north'],s:['font','vg'],d:'公式マップでは North Hall。AIと量子だけを集めた CES Foundry は Fontainebleau、AIスタートアップは Hall G にも多数。'},
- {k:'o-rob',l:'ロボット部品・製造',p:['south3'],s:['north'],d:'公式カテゴリ「Robotics & Components」は South Hall 3。動くロボット本体は North Hall、という分担です。'},
- {k:'o-en',l:'エネルギー・IoT・マイクロモビリティ',p:['north'],s:[],d:'公式マップで North Hall に置かれている Energy / IoT Infrastructure / Micromobility。'},
- {k:'o-xr',l:'ゲーミング・XR・AV',p:['central'],s:['plaza'],d:'公式カテゴリ「Gaming / XR / Audio/Video」は Central Hall。大手ブランドの大型ブースもここ。'},
- {k:'o-ds',l:'デザイン&ソース・アクセサリー',p:['south12'],s:[],d:'設計・調達・製造受託とアクセサリーは South Hall 1・2。'},
- {k:'o-home',l:'スマートホーム',p:['vad'],s:['vg'],d:'Venetian キャンパス。大手は Halls A–D、スタートアップは Hall G。'},
- {k:'o-health',l:'デジタルヘルス',p:['vad'],s:['vg'],d:'Venetian キャンパス。大手は Halls A–D、スタートアップは Hall G。'},
- {k:'o-life',l:'フードテック・ライフスタイル',p:['vad'],s:['vg'],d:'Venetian キャンパス。Halls A–D が中心です。'},
- {k:'o-start',l:'スタートアップ(Eureka Park)',p:['vg'],s:[],d:'Venetian Expo の Hall G。1,163社が並ぶ最大のホールです。'},
- {k:'o-gp',l:'国別パビリオン',p:['vg','south12'],s:['vad'],d:'Global Pavilions は Venetian と South Hall 1・2 の両方にあります。韓国・フランス勢は Hall G、中国勢は South Hall が厚め。'},
- {k:'o-q',l:'AI・量子(CES Foundry)',p:['font'],s:[],d:'Fontainebleau で 1/6〜1/8 のみ開催。土曜は閉まります。'},
- {k:'o-key',l:'基調講演',p:['vtower','sphere'],s:[],d:'Waymo(1/5 18:30)と Stellantis(1/6 8:30)は Palazzo Ballroom、Lenovo(1/6 17:00)は Sphere。'},
- {k:'o-cs',l:'広告・コンテンツ(C Space)',p:['cspace'],s:[],d:'ARIA を中心としたホテル群。展示というより商談の場です。'}
+ {k:'o-mob',l:{ja:'モビリティ・自動運転',en:'Mobility / autonomous driving'},p:['west'],s:[],d:{ja:'公式カテゴリ「Vehicle Tech & Advanced Mobility」。West Hall がまるごとこの分野です。',en:'Official category "Vehicle Tech & Advanced Mobility". It fills all of West Hall.'}},
+ {k:'o-ai',l:{ja:'エンタープライズ / AI',en:'Enterprise / AI'},p:['north'],s:['font','vg'],d:{ja:'公式マップでは North Hall。AIと量子だけを集めた CES Foundry は Fontainebleau、AIスタートアップは Hall G にも多数。',en:'North Hall on the official map. CES Foundry, for AI and quantum only, is at Fontainebleau, and many AI startups are in Hall G.'}},
+ {k:'o-rob',l:{ja:'ロボット部品・製造',en:'Robot components / manufacturing'},p:['south3'],s:['north'],d:{ja:'公式カテゴリ「Robotics & Components」は South Hall 3。動くロボット本体は North Hall、という分担です。',en:'Official category "Robotics & Components" is South Hall 3. Working robots are in North Hall.'}},
+ {k:'o-en',l:{ja:'エネルギー・IoT・マイクロモビリティ',en:'Energy, IoT, micromobility'},p:['north'],s:[],d:{ja:'公式マップで North Hall に置かれている Energy / IoT Infrastructure / Micromobility。',en:'Energy, IoT Infrastructure and Micromobility, placed in North Hall on the official map.'}},
+ {k:'o-xr',l:{ja:'ゲーミング・XR・AV',en:'Gaming, XR, A/V'},p:['central'],s:['plaza'],d:{ja:'公式カテゴリ「Gaming / XR / Audio/Video」は Central Hall。大手ブランドの大型ブースもここ。',en:'Official categories Gaming, XR and Audio/Video are in Central Hall, along with the big-brand booths.'}},
+ {k:'o-ds',l:{ja:'デザイン&ソース・アクセサリー',en:'Design & Source, accessories'},p:['south12'],s:[],d:{ja:'設計・調達・製造受託とアクセサリーは South Hall 1・2。',en:'Design, sourcing, contract manufacturing and accessories are in South Hall 1–2.'}},
+ {k:'o-home',l:{ja:'スマートホーム',en:'Smart home'},p:['vad'],s:['vg'],d:{ja:'Venetian キャンパス。大手は Halls A–D、スタートアップは Hall G。',en:'Venetian campus. Major brands in Halls A–D, startups in Hall G.'}},
+ {k:'o-health',l:{ja:'デジタルヘルス',en:'Digital health'},p:['vad'],s:['vg'],d:{ja:'Venetian キャンパス。大手は Halls A–D、スタートアップは Hall G。',en:'Venetian campus. Major brands in Halls A–D, startups in Hall G.'}},
+ {k:'o-life',l:{ja:'フードテック・ライフスタイル',en:'Food tech / lifestyle'},p:['vad'],s:['vg'],d:{ja:'Venetian キャンパス。Halls A–D が中心です。',en:'Venetian campus, mainly Halls A–D.'}},
+ {k:'o-start',l:{ja:'スタートアップ(Eureka Park)',en:'Startups (Eureka Park)'},p:['vg'],s:[],d:{ja:'Venetian Expo の Hall G。1,163社が並ぶ最大のホールです。',en:'Hall G at the Venetian Expo, the largest hall with 1,163 exhibitors.'}},
+ {k:'o-gp',l:{ja:'国別パビリオン',en:'Country pavilions'},p:['vg','south12'],s:['vad'],d:{ja:'Global Pavilions は Venetian と South Hall 1・2 の両方にあります。韓国・フランス勢は Hall G、中国勢は South Hall が厚め。',en:'Global Pavilions are at both the Venetian and South Hall 1–2. Korea and France lean to Hall G, China to South Hall.'}},
+ {k:'o-q',l:{ja:'AI・量子(CES Foundry)',en:'AI & quantum (CES Foundry)'},p:['font'],s:[],d:{ja:'Fontainebleau で 1/6〜1/8 のみ開催。土曜は閉まります。',en:'At Fontainebleau, Jan 6–8 only. Closed on Saturday.'}},
+ {k:'o-key',l:{ja:'基調講演',en:'Keynotes'},p:['vtower','sphere'],s:[],d:{ja:'Waymo(1/5 18:30)と Stellantis(1/6 8:30)は Palazzo Ballroom、Lenovo(1/6 17:00)は Sphere。',en:'Waymo (Jan 5, 6:30 PM) and Stellantis (Jan 6, 8:30 AM) are in the Palazzo Ballroom. Lenovo (Jan 6, 5:00 PM) is at Sphere.'}},
+ {k:'o-cs',l:{ja:'広告・コンテンツ(C Space)',en:'Advertising / content (C Space)'},p:['cspace'],s:[],d:{ja:'ARIA を中心としたホテル群。展示というより商談の場です。',en:'Hotels centered on ARIA. More for meetings than exhibits.'}}
 ];
+const PREM={ja:' ※要プレミアムパス',en:' — Premium Pass required'};
 const SES=[
- ['1/5 10:00','CES 2027 Trends to Watch(CTA)','west','W232'],
- ['1/5 11:00','Physical AI: What Executives Say vs. What They\'re Budgeting(PwC)','west','W232'],
- ['1/5 13:00','Beyond the Demo: Scaling Robotics in the Real World(McKinsey)','west','W232'],
- ['1/6 10:00','Humanoid Robots: Industrialization, Not Choreography(BCG)','west','W232'],
- ['1/6 14:25','Physical AI: Design, Train, Validate and Deploy Robots at Scale(Cadence)','west','1階 Mobility Stage'],
- ['1/5 18:30','基調講演 Waymo(Tekedra Mawakana)','vtower','Palazzo Ballroom'],
- ['1/6 8:30','基調講演 Stellantis(CTAの講演に続いて)','vtower','Palazzo Ballroom'],
- ['1/6 11:10','Physical AI From Concept to Production(NVIDIA、Skild AI ほか)','font','Azure Ballroom'],
- ['1/6 13:00','What\'s Driving Robotics Growth in the Consumer Market ※要プレミアムパス','west','W219'],
- ['1/6 14:00','Humanoids Enter the Workforce(Agility、Boston Dynamics、Schaeffler ほか)※要プレミアムパス','west','W219'],
- ['1/6 15:00','Autonomous Mobile Robots ※要プレミアムパス','west','W219'],
- ['1/6 17:00','基調講演 Lenovo','sphere','Sphere'],
+ ['1/5 10:00','CES 2027 Trends to Watch (CTA)','west','W232'],
+ ['1/5 11:00','Physical AI: What Executives Say vs. What They\'re Budgeting (PwC)','west','W232'],
+ ['1/5 13:00','Beyond the Demo: Scaling Robotics in the Real World (McKinsey)','west','W232'],
+ ['1/5 18:30',{ja:'基調講演 Waymo(Tekedra Mawakana)',en:'Keynote: Waymo (Tekedra Mawakana)'},'vtower','Palazzo Ballroom'],
+ ['1/6 8:30',{ja:'基調講演 Stellantis(CTAの講演に続いて)',en:'Keynote: Stellantis (after the CTA address)'},'vtower','Palazzo Ballroom'],
+ ['1/6 10:00','Humanoid Robots: Industrialization, Not Choreography (BCG)','west','W232'],
+ ['1/6 11:10',{ja:'Physical AI From Concept to Production(NVIDIA、Skild AI ほか)',en:'Physical AI From Concept to Production (NVIDIA, Skild AI and others)'},'font','Azure Ballroom'],
+ ['1/6 13:00','What\'s Driving Robotics Growth in the Consumer Market','west','W219',1],
+ ['1/6 14:00',{ja:'Humanoids Enter the Workforce(Agility、Boston Dynamics、Schaeffler ほか)',en:'Humanoids Enter the Workforce (Agility, Boston Dynamics, Schaeffler and others)'},'west','W219',1],
+ ['1/6 14:25','Physical AI: Design, Train, Validate and Deploy Robots at Scale (Cadence)','west',{ja:'1階 Mobility Stage',en:'Level 1 Mobility Stage'}],
+ ['1/6 15:00','Autonomous Mobile Robots','west','W219',1],
+ ['1/6 17:00',{ja:'基調講演 Lenovo',en:'Keynote: Lenovo'},'sphere','Sphere'],
  ['1/7 11:00','Physical AI Moves Into the Real World','west','W232'],
  ['1/7 13:00','Robotaxis and Beyond','west','W219'],
- ['1/7 15:00','Physical AI in Action(Intel、RLWRLD、Cartken、日立)','north','N257']
+ ['1/7 15:00',{ja:'Physical AI in Action(Intel、RLWRLD、Cartken、日立)',en:'Physical AI in Action (Intel, RLWRLD, Cartken, Hitachi)'},'north','N257']
 ];
+const st_=(t,v,ja,en,alt,tag)=>({t,v,ja,en,alt:alt||0,tag});
+const ALT={ja:'別案 ',en:'Alt '};
 const DAYS=[
- {k:0,l:'1/5 火',t:'前日:講演で論点をつかむ',s:[
-  ['10:00','west','W232「CES 2027 Trends to Watch」(CTA)','展示フロアは閉場。今年の全体像を先に頭に入れる。'],
-  ['11:00','west','W232「Physical AI: 経営者の発言と予算」(PwC)','同じ部屋で続けて。「誰が払い続けるのか」という買い手側の話。'],
-  ['13:00','west','W232「Beyond the Demo: Scaling Robotics in the Real World」(McKinsey)','実証の先、量産と導入の話。ここまでの3本はスタンダードパスで聴けます。'],
-  ['午後','plaza','Central Plaza で乗り場を下見','Tech Express・モノレール・Vegas Loop の位置を確認してから Venetian へ。'],
-  ['18:30','vtower','Waymo 基調講演','Venetian Level 5 の Palazzo Ballroom。']]},
- {k:1,l:'1/6 水',t:'1日目:身体を見る(North Hall)',s:[
-  ['10:00','north','13300番台:ヒューマノイド密集通路','Unitree 13331、AgiBot 13322、EngineAI 13335、Booster 13338、Vbot 13326。開場直後がいちばん空いています。'],
-  ['11:15','north','12000番台:ハンドと触覚','Sharpa 12123、Daimon 12135、Galbot 12516、PaXini 12931、LimX 12913、XELA 12634。'],
-  ['12:30','north','10000〜11000番台:産業側の顔ぶれ','Agility 10502、Fourier 10508、NEURA 11522、MinebeaMitsumi 11231、日立 11116、Siemens 11512。'],
-  ['14:00','west','W219「Humanoids Enter the Workforce」','West Hall Level 2。13:00〜15:40 の W219 はロボティクス・トラックで、プレミアムパスが必要。スタンダードなら 14:25 の 1階 Mobility Stage「Physical AI: Design, Train, Validate and Deploy Robots at Scale」(Cadence)へ。',0,'prem'],
-  ['15:00','west','West Hall のフロア','Schaeffler 6240(アクチュエータ)、Waymo 3741、Qualcomm 4901。'],
-  ['17:00','sphere','Lenovo 基調講演(任意)','バッジとは別に券が必要。行かない場合は 18:00 の Physical AI × Hardware Founders Mixer(要登録)へ。',0,'tix'],
-  ['券の配布',null,'Lenovo 基調講演に行くなら午前中に券を','West Hall W4 で 10:30–13:30、Venetian で 10:30–12:00 に先着配布。North Hall に入る前に寄るのが安全です。',1,'tix'],
-  ['別案 10:00',null,'W232「Humanoid Robots: Industrialization, Not Choreography」(BCG)','スタンダードパスで聴けます。聴くなら North Hall は 11:00 から。',1],
-  ['別案 11:10',null,'Fontainebleau「Physical AI From Concept to Production」','NVIDIA と Skild AI が登壇。聴くなら North Hall を午後に回します。',1]]},
- {k:2,l:'1/7 木',t:'2日目:手とデータを見る(South Hall 3)',s:[
-  ['9:00','south3','ハンド・触覚の列','Inspire 40046、Yimu 40036、DH-Robotics 40364、Tsensei 40764、SynDexy 41267、CasiaHand 41557。'],
-  ['10:30','south3','頭脳と学習データ','Dyna 40714、XYZ 40743、Dexmal 40767、PsiBot 41371、BodenAI 41217、HexaCercle 41218、PHAIN 41043。'],
-  ['12:00','south12','South Hall 2 に寄り道','SenseForge 35851。時間があれば Design & Source で量産パートナーも。'],
-  ['13:00','central','Central Hall と Plaza','AMD、MediaTek、NXP などのチップ・プラットフォーム。XR もここ。'],
-  ['15:00','north','N257「Physical AI in Action」','Intel、RLWRLD、Cartken、日立。North Hall Level 2。'],
-  ['16:00','font','CES Foundry(18:00 まで)','AI・量子。Serve Robotics FB-258 など。West Hall 経由で歩きます。'],
-  ['別案 11:00',null,'W232「Physical AI Moves Into the Real World」','聴くなら South Hall 3 を午後に。West Hall までは Vegas Loop が早いです。',1]]},
- {k:3,l:'1/8 金',t:'3日目:Venetian とスイート',s:[
-  ['9:00','vad','Halls A–D:受賞作から入る','Innovation Awards Showcase 50243 → WHATs LAB 50423 → デジタルヘルス、スマートホーム。'],
-  ['11:30','vg','Hall G:Eureka Park','国別パビリオンを通路ごとに。混む前の時間帯に。'],
-  ['14:00','encore','Encore:Boston Dynamics ENC 40','スイート展示。入室条件を事前に確認。',0,'appt'],
-  ['15:00',null,'CES 2027 Afterparty & Demo Day','EPIC Connector 主催。Luma で事前登録し、場所もそこで確認。',0,'rsvp'],
-  ['注意',null,'CES Foundry は今日まで','Fontainebleau を見ていなければ、この日の夕方が最後です。',1]]},
- {k:4,l:'1/9 土',t:'最終日:調達と見逃し回収(16:00 閉場)',s:[
-  ['9:00','south12','South Hall 1・2','Design & Source、アクセサリー、国別パビリオン。'],
-  ['11:00','south3','South Hall 3 の再訪','気になったハンド・データ系に質問をしに戻る。最終日は説明員に余裕があります。'],
-  ['13:00','north','North Hall の再訪','デモの時間が合わなかったブースへ。'],
-  ['14:30','west','West Hall の残り','16:00 に全フロア閉場。カンファレンスと CES Foundry は土曜はありません。']]}
+ {k:0,l:{ja:'1/5 火',en:'Jan 5 Tue'},t:{ja:'前日:講演で論点をつかむ',en:'Day before: get the themes from the talks'},s:[
+  st_('10:00','west',['W232「CES 2027 Trends to Watch」(CTA)','展示フロアは閉場。今年の全体像を先に頭に入れる。'],['W232: CES 2027 Trends to Watch (CTA)','The show floor is closed. Get the big picture first.']),
+  st_('11:00','west',['W232「Physical AI: 経営者の発言と予算」(PwC)','同じ部屋で続けて。「誰が払い続けるのか」という買い手側の話。'],['W232: Physical AI, What Executives Say vs. What They\'re Budgeting (PwC)','Same room, next slot. The buyer side: who keeps paying after the pilot.']),
+  st_('13:00','west',['W232「Beyond the Demo: Scaling Robotics in the Real World」(McKinsey)','実証の先、量産と導入の話。ここまでの3本はスタンダードパスで聴けます。'],['W232: Beyond the Demo, Scaling Robotics in the Real World (McKinsey)','Past the demo: production and deployment. All three talks are open to the Standard Pass.']),
+  st_({ja:'午後',en:'PM'},'plaza',['Central Plaza で乗り場を下見','Tech Express・モノレール・Vegas Loop の位置を確認してから Venetian へ。'],['Scout the stops at Central Plaza','Find the Tech Express, Monorail and Vegas Loop stops, then head to the Venetian.']),
+  st_('18:30','vtower',['Waymo 基調講演','Venetian Level 5 の Palazzo Ballroom。'],['Waymo keynote','Palazzo Ballroom, Venetian Level 5.'])]},
+ {k:1,l:{ja:'1/6 水',en:'Jan 6 Wed'},t:{ja:'1日目:身体を見る(North Hall)',en:'Day 1: see the bodies (North Hall)'},s:[
+  st_('10:00','north',['13300番台:ヒューマノイド密集通路','Unitree 13331、AgiBot 13322、EngineAI 13335、Booster 13338、Vbot 13326。開場直後がいちばん空いています。'],['13300s: the humanoid aisles','Unitree 13331, AgiBot 13322, EngineAI 13335, Booster 13338, Vbot 13326. Quietest right after opening.']),
+  st_('11:15','north',['12000番台:ハンドと触覚','Sharpa 12123、Daimon 12135、Galbot 12516、PaXini 12931、LimX 12913、XELA 12634。'],['12000s: hands and tactile','Sharpa 12123, Daimon 12135, Galbot 12516, PaXini 12931, LimX 12913, XELA 12634.']),
+  st_('12:30','north',['10000〜11000番台:産業側の顔ぶれ','Agility 10502、Fourier 10508、NEURA 11522、MinebeaMitsumi 11231、日立 11116、Siemens 11512。'],['10000s–11000s: the industrial names','Agility 10502, Fourier 10508, NEURA 11522, MinebeaMitsumi 11231, Hitachi 11116, Siemens 11512.']),
+  st_('14:00','west',['W219「Humanoids Enter the Workforce」','West Hall Level 2。13:00〜15:40 の W219 はロボティクス・トラックで、プレミアムパスが必要。スタンダードなら 14:25 の 1階 Mobility Stage「Physical AI: Design, Train, Validate and Deploy Robots at Scale」(Cadence)へ。'],['W219: Humanoids Enter the Workforce','West Hall Level 2. W219 from 13:00 to 15:40 is the robotics track and needs a Premium Pass. On a Standard Pass, go to the 14:25 talk on the Level 1 Mobility Stage: "Physical AI: Design, Train, Validate and Deploy Robots at Scale" (Cadence).'],0,'prem'),
+  st_('15:00','west',['West Hall のフロア','Schaeffler 6240(アクチュエータ)、Waymo 3741、Qualcomm 4901。'],['West Hall floor','Schaeffler 6240 (actuators), Waymo 3741, Qualcomm 4901.']),
+  st_('17:00','sphere',['Lenovo 基調講演(任意)','バッジとは別に券が必要。行かない場合は 18:00 の Physical AI × Hardware Founders Mixer(要登録)へ。'],['Lenovo keynote (optional)','Needs a ticket on top of your badge. If you skip it, the Physical AI × Hardware Founders Mixer starts at 18:00 (registration required).'],0,'tix'),
+  st_({ja:'券の配布',en:'Tickets'},null,['Lenovo 基調講演に行くなら午前中に券を','West Hall W4 で 10:30–13:30、Venetian で 10:30–12:00 に先着配布。North Hall に入る前に寄るのが安全です。'],['Going to the Lenovo keynote? Get the ticket in the morning','First come, first served at West Hall W4 (10:30–13:30) and the Venetian (10:30–12:00). Safest to stop by before entering North Hall.'],1,'tix'),
+  st_('10:00',null,['W232「Humanoid Robots: Industrialization, Not Choreography」(BCG)','スタンダードパスで聴けます。聴くなら North Hall は 11:00 から。'],['W232: Humanoid Robots, Industrialization, Not Choreography (BCG)','Open to the Standard Pass. If you attend, start North Hall at 11:00.'],2),
+  st_('11:10',null,['Fontainebleau「Physical AI From Concept to Production」','NVIDIA と Skild AI が登壇。聴くなら North Hall を午後に回します。'],['Fontainebleau: Physical AI From Concept to Production','NVIDIA and Skild AI on stage. If you attend, move North Hall to the afternoon.'],2)]},
+ {k:2,l:{ja:'1/7 木',en:'Jan 7 Thu'},t:{ja:'2日目:手とデータを見る(South Hall 3)',en:'Day 2: see the hands and the data (South Hall 3)'},s:[
+  st_('9:00','south3',['ハンド・触覚の列','Inspire 40046、Yimu 40036、DH-Robotics 40364、Tsensei 40764、SynDexy 41267、CasiaHand 41557。'],['Hands and tactile row','Inspire 40046, Yimu 40036, DH-Robotics 40364, Tsensei 40764, SynDexy 41267, CasiaHand 41557.']),
+  st_('10:30','south3',['頭脳と学習データ','Dyna 40714、XYZ 40743、Dexmal 40767、PsiBot 41371、BodenAI 41217、HexaCercle 41218、PHAIN 41043。'],['Brains and training data','Dyna 40714, XYZ 40743, Dexmal 40767, PsiBot 41371, BodenAI 41217, HexaCercle 41218, PHAIN 41043.']),
+  st_('12:00','south12',['South Hall 2 に寄り道','SenseForge 35851。時間があれば Design & Source で量産パートナーも。'],['Detour to South Hall 2','SenseForge 35851. If time allows, look for production partners in Design & Source.']),
+  st_('13:00','central',['Central Hall と Plaza','AMD、MediaTek、NXP などのチップ・プラットフォーム。XR もここ。'],['Central Hall and Plaza','Chip and platform makers such as AMD, MediaTek and NXP. XR is here too.']),
+  st_('15:00','north',['N257「Physical AI in Action」','Intel、RLWRLD、Cartken、日立。North Hall Level 2。'],['N257: Physical AI in Action','Intel, RLWRLD, Cartken, Hitachi. North Hall Level 2.']),
+  st_('16:00','font',['CES Foundry(18:00 まで)','AI・量子。Serve Robotics FB-258 など。West Hall 経由で歩きます。'],['CES Foundry (until 18:00)','AI and quantum, including Serve Robotics FB-258. Walk via West Hall.']),
+  st_('11:00',null,['W232「Physical AI Moves Into the Real World」','聴くなら South Hall 3 を午後に。West Hall までは Vegas Loop が早いです。'],['W232: Physical AI Moves Into the Real World','If you attend, move South Hall 3 to the afternoon. Vegas Loop is the fastest way to West Hall.'],2)]},
+ {k:3,l:{ja:'1/8 金',en:'Jan 8 Fri'},t:{ja:'3日目:Venetian とスイート',en:'Day 3: the Venetian and suites'},s:[
+  st_('9:00','vad',['Halls A–D:受賞作から入る','Innovation Awards Showcase 50243 → WHATs LAB 50423 → デジタルヘルス、スマートホーム。'],['Halls A–D: start with the award winners','Innovation Awards Showcase 50243 → WHATs LAB 50423 → digital health and smart home.']),
+  st_('11:30','vg',['Hall G:Eureka Park','国別パビリオンを通路ごとに。混む前の時間帯に。'],['Hall G: Eureka Park','Go pavilion by pavilion, before it gets crowded.']),
+  st_('14:00','encore',['Encore:Boston Dynamics ENC 40','スイート展示。入室条件を事前に確認。'],['Encore: Boston Dynamics ENC 40','Suite exhibit. Check access conditions in advance.'],0,'appt'),
+  st_('15:00',null,['CES 2027 Afterparty & Demo Day','EPIC Connector 主催。Luma で事前登録し、場所もそこで確認。'],['CES 2027 Afterparty & Demo Day','Hosted by EPIC Connector. Register on Luma, where the venue is listed.'],0,'rsvp'),
+  st_({ja:'注意',en:'Note'},null,['CES Foundry は今日まで','Fontainebleau を見ていなければ、この日の夕方が最後です。'],['Last day of CES Foundry','If you have not seen Fontainebleau yet, this evening is the last chance.'],1)]},
+ {k:4,l:{ja:'1/9 土',en:'Jan 9 Sat'},t:{ja:'最終日:調達と見逃し回収(16:00 閉場)',en:'Last day: sourcing and catch-up (closes 16:00)'},s:[
+  st_('9:00','south12',['South Hall 1・2','Design & Source、アクセサリー、国別パビリオン。'],['South Hall 1–2','Design & Source, accessories, country pavilions.']),
+  st_('11:00','south3',['South Hall 3 の再訪','気になったハンド・データ系に質問をしに戻る。最終日は説明員に余裕があります。'],['Back to South Hall 3','Return with questions for the hands and data booths. Staff have more time on the last day.']),
+  st_('13:00','north',['North Hall の再訪','デモの時間が合わなかったブースへ。'],['Back to North Hall','For booths whose demo times did not fit earlier.']),
+  st_('14:30','west',['West Hall の残り','16:00 に全フロア閉場。カンファレンスと CES Foundry は土曜はありません。'],['What is left of West Hall','All floors close at 16:00. No conference sessions or CES Foundry on Saturday.'])]}
 ];
+const TAG={prem:{ja:'要プレミアムパス',en:'Premium Pass'},tix:{ja:'要チケット',en:'Ticket needed'},rsvp:{ja:'要事前登録',en:'RSVP needed'},appt:{ja:'要アポ確認',en:'Check appointment'}};
+const NOTE={hum:{ja:'27社のうち21社が中国勢。焦点は「歩けるか」から「どの仕事を、どの精度とコストでこなせるか」に移っています。',en:'Of the 27, 21 are Chinese companies. The question has moved from whether it can walk to what job it can do, at what accuracy and cost.'},
+ hand:{ja:'21社と、基盤モデル11社のほぼ2倍。差がつくのは手、という見立てです。',en:'Twenty-one companies, nearly double the 11 foundation-model teams. The hands are where the differences show.'},
+ data:{ja:'学習データの収集が独立した事業になりつつあります。',en:'Collecting training data is becoming a business of its own.'},
+ chip:{ja:'Central Hall / Plaza の各社はブース番号が未掲載です。',en:'Booth numbers for the Central Hall / Plaza companies are not listed in the source.'}};
 
 const mq=matchMedia('(max-width:860px)');
 const svg=document.querySelector('svg.map'),deskHTML=svg.innerHTML,deskVB=svg.getAttribute('viewBox'),deskBP={};
 for(const k in V)deskBP[k]=V[k].bp;
-const ML={font:[8,8,126,44,'Fontainebleau','CES Foundry','ot'],west:[140,8,78,44,'West Hall','モビリティ','lv'],north:[226,8,166,44,'North Hall','AI・ロボット 10000–','lv'],
- encore:[8,58,126,44,'Wynn / Encore','スイート展示','ot'],plaza:[140,58,78,44,'Plaza','','lv'],central:[226,58,166,44,'Central Hall','XR・AV 20000–','lv'],
- vad:[8,108,68,44,'Halls A–D','50000–','vn'],vg:[82,108,52,44,'Hall G','Eureka','vn'],sphere:[179,130,24,0,'Sphere','','ot'],south12:[226,108,166,44,'South Hall 1・2','調達 30000–','lv'],
- vtower:[8,158,126,44,'Palazzo・上層階','基調講演','vn'],south3:[226,158,166,44,'South Hall 3','ロボット部品 40000–','lv'],cspace:[8,208,126,44,'C Space','ARIA ほか・南へ','ot']};
+const DESK_EN=[['LAS VEGAS BLVD(ストリップ)','LAS VEGAS BLVD (THE STRIP)'],['CES Foundry(AI・量子)','Foundry: AI, quantum'],['モビリティ / L2 会議室','Mobility / L2 sessions'],['10000–14000番台','10000s–14000s'],['AI・ロボット・エネルギー・IoT','AI, robots, energy, IoT'],['屋外 CP番号','Outdoor, CP#'],['ゲーミング・XR・AV','Gaming, XR, A/V'],['South Hall 1・2','South Hall 1–2'],['30000–36999 デザインとソーシング','30000–36999 Design, sourcing'],['40000–41999 ロボット部品','40000–41999 Robot parts'],['スイート展示','Suite exhibits'],['Palazzo Ballroom・上層階スイート','Palazzo Ballroom, upper suites'],['C Space(ARIA ほか)','C Space (ARIA etc.)'],['ストリップを南へ・シャトル Route 7','South on the Strip, shuttle Route 7'],['N ↑ 模式図・縮尺不正確','N ↑ Schematic, not to scale']];
+const ML={font:[8,8,126,44,'Fontainebleau','CES Foundry','ot','CES Foundry'],west:[140,8,78,44,'West Hall','モビリティ','lv','Mobility'],north:[226,8,166,44,'North Hall','AI・ロボット 10000–','lv','AI, robots 10000–'],
+ encore:[8,58,126,44,'Wynn / Encore','スイート展示','ot','Suites'],plaza:[140,58,78,44,'Plaza','','lv',''],central:[226,58,166,44,'Central Hall','XR・AV 20000–','lv','XR, A/V 20000–'],
+ vad:[8,108,68,44,'Halls A–D','50000–','vn','50000–'],vg:[82,108,52,44,'Hall G','Eureka','vn','Eureka'],sphere:[179,130,24,0,'Sphere','','ot',''],south12:[226,108,166,44,{ja:'South Hall 1・2',en:'South Hall 1–2'},'調達 30000–','lv','Sourcing 30000–'],
+ vtower:[8,158,126,44,{ja:'Palazzo・上層階',en:'Palazzo, suites'},'基調講演','vn','Keynotes'],south3:[226,158,166,44,'South Hall 3','ロボット部品 40000–','lv','Robot parts 40000–'],cspace:[8,208,126,44,'C Space','ARIA ほか・南へ','ot','ARIA etc., south']};
 function layout(){
   const m=mq.matches;svg.classList.toggle('m',m);
-  if(!m){svg.setAttribute('viewBox',deskVB);svg.innerHTML=deskHTML;for(const k in V)V[k].bp=deskBP[k];return}
+  if(!m){let h=deskHTML;if(lang==='en')DESK_EN.forEach(([a,b])=>{h=h.split(a).join(b)});svg.setAttribute('viewBox',deskVB);svg.innerHTML=h;for(const k in V)V[k].bp=deskBP[k];return}
   let h='';const stn=(x,y,t,c)=>'<circle cx="'+x+'" cy="'+y+'" r="6.5" fill="var(--'+c+')"/><text class="st" x="'+x+'" y="'+(y+3)+'" text-anchor="middle">'+t+'</text>';
-  for(const k in ML){const[x,y,w,ht,n,s,c]=ML[k],g='<g class="v '+c+'" data-v="'+k+'" tabindex="0" role="button">';
+  for(const k in ML){const[x,y,w,ht,nm,sj,c,se]=ML[k],n=P(nm),s=L(sj,se),g='<g class="v '+c+'" data-v="'+k+'" tabindex="0" role="button">';
     if(k==='sphere'){h+=g+'<circle cx="'+x+'" cy="'+y+'" r="'+w+'"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle">'+n+'</text></g>';V[k].bp=[x+w-8,y-w+6];continue}
     h+=g+'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+ht+'" rx="4"/><text x="'+(x+6)+'" y="'+(y+18)+'">'+n+'</text>'+(s?'<text class="s" x="'+(x+6)+'" y="'+(y+33)+'">'+s+'</text>':'')+'</g>';V[k].bp=[x+w-20,y+1]}
   h+=stn(152,91,'TX','other')+stn(168,91,'M','muted')+stn(184,91,'L','muted')+stn(208,43,'L','muted')+stn(382,143,'L','muted')+stn(124,93,'L','muted');
-  h+='<text class="rl" x="142" y="222">黄 = 主な会場 / 薄黄 = 一部あり / 黒丸 = 順番</text><text class="rl" x="142" y="240">TX Tech Express・M モノレール・L Vegas Loop</text><g id="route"></g>';
+  h+='<text class="rl" x="142" y="222">'+L('黄 = 主な会場 / 薄黄 = 一部あり / 黒丸 = 順番','Yellow = main / pale = some / pill = order')+'</text><text class="rl" x="142" y="240">'+L('TX Tech Express・M モノレール・L Vegas Loop','TX Tech Express, M Monorail, L Vegas Loop')+'</text><g id="route"></g>';
   svg.setAttribute('viewBox','-4 -10 406 268');svg.innerHTML=h;
 }
-let st={mode:'cat',cat:'hum',venue:null,day:1,q:'',step:-1};
+
+let st={mode:'cat',cat:'hum',venue:null,day:1,q:'',step:-1,open:false};
 let done=new Set();
 try{done=new Set(JSON.parse(localStorage.getItem('ces2027-visited')||'[]'))}catch(e){}
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const vshort=k=>V[k].n.replace('LVCC ','').replace(/[((].*/,'');
-
-const dayOf=k=>DAYS.filter(d=>d.s.some(x=>x[1]===k));
-const catLabel=()=>st.cat?(CAT[st.cat]||OFF.find(x=>x.k===st.cat).l):'';
+const vname=k=>P(V[k].n);
+const vshort=k=>vname(k).replace('LVCC ','').replace(/\s*[((].*/,'');
+const dayOf=k=>DAYS.filter(d=>d.s.some(x=>x.v===k));
+const catLabel=()=>st.cat?(CATS[st.cat]?P(CATS[st.cat]):P(OFF.find(x=>x.k===st.cat).l)):'';
+const SEP=()=>L('、',', ');
 function chipsHtml(){
-  let h='<div class="grp">フィジカルAI・注目ブース(企業リストあり)</div><div class="chips">';
-  for(const k in CAT)h+='<button type="button" class="chip" data-c="'+k+'" aria-pressed="'+(st.cat===k)+'">'+CAT[k]+'<i>'+B.filter(x=>x.c===k).length+'</i></button>';
-  h+='</div><div class="grp">公式カテゴリ(会場マップの区分)</div><div class="chips">';
-  OFF.forEach(o=>h+='<button type="button" class="chip" data-c="'+o.k+'" aria-pressed="'+(st.cat===o.k)+'">'+o.l+'</button>');
+  let h='<div class="grp">'+L('フィジカルAI・注目ブース(企業リストあり)','Physical AI and notable booths (with company lists)')+'</div><div class="chips">';
+  for(const k in CATS)h+='<button type="button" class="chip" data-c="'+k+'" aria-pressed="'+(st.cat===k)+'">'+esc(P(CATS[k]))+'<i>'+B.filter(x=>x.c===k).length+'</i></button>';
+  h+='</div><div class="grp">'+L('公式カテゴリ(会場マップの区分)','Official categories (from the venue maps)')+'</div><div class="chips">';
+  OFF.forEach(o=>h+='<button type="button" class="chip" data-c="'+o.k+'" aria-pressed="'+(st.cat===o.k)+'">'+esc(P(o.l))+'</button>');
   return h+'</div>';
 }
 function weights(){
-  if(!st.cat){if(st.mode==='day'){const p=new Set(DAYS[st.day].s.map(x=>x[1]).filter(Boolean));return{p:[...p],s:[]}}return{p:[],s:[]}}
-  if(CAT[st.cat]){const c={};B.filter(x=>x.c===st.cat).forEach(x=>c[x.v]=(c[x.v]||0)+1);const m=Math.max(...Object.values(c));
+  if(!st.cat){if(st.mode==='day'){const p=new Set(DAYS[st.day].s.map(x=>x.v).filter(Boolean));return{p:[...p],s:[]}}return{p:[],s:[]}}
+  if(CATS[st.cat]){const c={};B.filter(x=>x.c===st.cat).forEach(x=>c[x.v]=(c[x.v]||0)+1);const m=Math.max(...Object.values(c));
     return{p:Object.keys(c).filter(k=>c[k]>=m*.4),s:Object.keys(c).filter(k=>c[k]<m*.4),c}}
   const o=OFF.find(x=>x.k===st.cat);return{p:o.p,s:o.s}
 }
@@ -503,10 +565,10 @@ function paint(){
   const w=weights();
   document.querySelectorAll('.map .v').forEach(g=>{const k=g.dataset.v;
     g.classList.toggle('on',w.p.includes(k));g.classList.toggle('sub',w.s.includes(k));g.classList.toggle('sel',st.venue===k);
-    g.setAttribute('aria-label',V[k].n+(w.p.includes(k)?'(主な会場)':w.s.includes(k)?'(一部あり)':''))});
+    g.setAttribute('aria-label',vname(k)+(w.p.includes(k)?L('(主な会場)',' (main venue)'):w.s.includes(k)?L('(一部あり)',' (some here)'):''))});
   let h='';
   if(st.mode==='day'){const by={},pts=[];
-    let n=0;DAYS[st.day].s.forEach(x=>{if(x[4])return;n++;if(!x[1])return;(by[x[1]]=by[x[1]]||[]).push(n);const p=V[x[1]].bp;const l=pts[pts.length-1];if(!l||l[0]!==p[0]||l[1]!==p[1])pts.push(p)});
+    let n=0;DAYS[st.day].s.forEach(x=>{if(x.alt)return;n++;if(!x.v)return;(by[x.v]=by[x.v]||[]).push(n);const p=V[x.v].bp;const l=pts[pts.length-1];if(!l||l[0]!==p[0]||l[1]!==p[1])pts.push(p)});
     if(pts.length>1)h+='<polyline class="rt" points="'+pts.map(p=>p.join(',')).join(' ')+'"/>';
     const mm=mq.matches,hh=mm?8:11;
     for(const k in by){const[x,y]=V[k].bp,t=by[k].join('·'),r=(t.length>3?17:t.length>1?14:11)*(mm?.95:1);
@@ -518,74 +580,78 @@ function side(){
   let h='';
   if(st.mode==='cat'){
     h+=chipsHtml()+'<div class="explain">';
-    if(!st.cat)h+='カテゴリを選ぶと、該当するホールが地図で光ります。';
-    else if(CAT[st.cat]){const w=weights();const tot=B.filter(x=>x.c===st.cat).length;
-      h+='<b>'+CAT[st.cat]+' '+tot+'件</b>の内訳:'+Object.entries(w.c).sort((a,b)=>b[1]-a[1]).map(([k,n])=>'<button type="button" class="vbtn" data-go="'+k+'">'+esc(vshort(k))+'</button> '+n).join('、')+'。';
-      if(st.cat==='hum')h+='<br>27社のうち21社が中国勢。焦点は「歩けるか」から「どの仕事を、どの精度とコストでこなせるか」に移っています。';
-      if(st.cat==='hand')h+='<br>21社と、基盤モデル11社のほぼ2倍。差がつくのは手、という見立てです。';
-      if(st.cat==='data')h+='<br>学習データの収集が独立した事業になりつつあります。';
-      if(st.cat==='chip')h+='<br>Central Hall / Plaza の各社はブース番号が未掲載です。';}
-    else{const o=OFF.find(x=>x.k===st.cat);h+='<b>'+o.l+'</b>:'+o.d+'<br>'+o.p.concat(o.s).map(k=>'<button type="button" class="vbtn" data-go="'+k+'">'+esc(vshort(k))+'</button>').join('、')}
-    if(st.cat){const w=weights();h+='<div class="when"><b>日別ルートで回る日</b>(押すとその日のルートに重ねます)';
-      w.p.concat(w.s).forEach(k=>{const ds=dayOf(k);h+='<div class="wr"><span>'+esc(vshort(k))+'</span><span>'+(ds.map(d=>'<button type="button" class="chip" data-jd="'+d.k+'">'+d.l+'</button>').join(' ')||'<span class="small">ルート外</span>')+'</span></div>'});
+    if(!st.cat)h+=L('カテゴリを選ぶと、該当するホールが地図で光ります。','Pick a category and the matching halls light up on the map.');
+    else if(CATS[st.cat]){const w=weights();const tot=B.filter(x=>x.c===st.cat).length;
+      h+='<b>'+esc(catLabel())+L(' '+tot+'件</b>の内訳:',': '+tot+' listed</b> — ')+Object.entries(w.c).sort((a,b)=>b[1]-a[1]).map(([k,n])=>'<button type="button" class="vbtn" data-go="'+k+'">'+esc(vshort(k))+'</button> '+n).join(SEP())+L('。','.');
+      if(NOTE[st.cat])h+='<br>'+esc(P(NOTE[st.cat]))}
+    else{const o=OFF.find(x=>x.k===st.cat);h+='<b>'+esc(P(o.l))+'</b>'+L(':',': ')+esc(P(o.d))+'<br>'+o.p.concat(o.s).map(k=>'<button type="button" class="vbtn" data-go="'+k+'">'+esc(vshort(k))+'</button>').join(SEP())}
+    if(st.cat){const w=weights();h+='<div class="when"><b>'+L('日別ルートで回る日','Days the routes visit')+'</b>'+L('(押すとその日のルートに重ねます)',' (tap to overlay on that day)');
+      w.p.concat(w.s).forEach(k=>{const ds=dayOf(k);h+='<div class="wr"><span>'+esc(vshort(k))+'</span><span>'+(ds.map(d=>'<button type="button" class="chip" data-jd="'+d.k+'">'+P(d.l)+'</button>').join(' ')||'<span class="small">'+L('ルート外','not on a route')+'</span>')+'</span></div>'});
       h+='</div>'}
     h+='</div>';
   }else{
-    h+='<div class="days">';DAYS.forEach(d=>h+='<button type="button" class="chip" data-d="'+d.k+'" aria-pressed="'+(st.day===d.k)+'">'+d.l+'</button>');
+    h+='<div class="days">';DAYS.forEach(d=>h+='<button type="button" class="chip" data-d="'+d.k+'" aria-pressed="'+(st.day===d.k)+'">'+P(d.l)+'</button>');
     const d=DAYS[st.day],cl=catLabel(),w=weights(),seen={};
-    h+='</div><button type="button" class="ov" id="ovb" aria-expanded="'+!!st.open+'"><span>重ねるカテゴリ <b>'+(cl||'なし')+'</b></span><span class="lnk">'+(st.open?'閉じる':'変える')+'</span></button>';
+    h+='</div><button type="button" class="ov" id="ovb" aria-expanded="'+!!st.open+'"><span>'+L('重ねるカテゴリ','Overlay category')+' <b>'+esc(cl||L('なし','none'))+'</b></span><span class="lnk">'+(st.open?L('閉じる','close'):L('変える','change'))+'</span></button>';
     if(st.open)h+='<div class="ovp">'+chipsHtml()+'</div>';
-    h+='<div style="font-weight:700;margin:10px 0 6px">'+d.t+'</div><ol class="tl">';
-    let num=0;const TAG={prem:'要プレミアムパス',tix:'要チケット',rsvp:'要事前登録',appt:'要アポ確認'};
-    d.s.forEach((x,i)=>{const k=x[1];let cls=x[4]?'alt':'',hit='';
+    h+='<div style="font-weight:700;margin:10px 0 6px">'+esc(P(d.t))+'</div><ol class="tl">';
+    let num=0;
+    d.s.forEach((x,i)=>{const k=x.v,tx=x[lang]||x.ja;let cls=x.alt?'alt':'',hit='';
       if(st.cat){const m=k&&(w.p.includes(k)||w.s.includes(k));
         if(!m)cls+=' dim';
-        else if(seen[k])hit='↑ 同じ会場('+cl+')';
+        else if(seen[k])hit=L('↑ 同じ会場('+cl+')','↑ Same venue ('+cl+')');
         else{seen[k]=1;
-          if(CAT[st.cat]){const bs=B.filter(b=>b.c===st.cat&&b.v===k);hit=cl+' '+bs.length+'件:'+bs.slice(0,6).map(b=>b.n+' '+b.b).join('、')+(bs.length>6?' ほか'+(bs.length-6)+'件':'')}
-          else hit=cl+'の'+(w.p.includes(k)?'主な会場':'一部がある会場')}}
-      h+='<li class="'+cls+'"><button type="button" data-s="'+i+'" class="'+(st.step===i?'cur':'')+'"><span class="n">'+(x[4]?'·':++num)+'</span><span class="t">'+x[0].replace('別案 ','')+'</span><span><span class="w">'+esc(x[2])+(x[5]?' <span class="rq">'+TAG[x[5]]+'</span>':'')+'</span><span class="d">'+(x[4]&&x[0].startsWith('別案')?'別案。':'')+esc(x[3])+'</span>'+(hit?'<span class="hit">'+esc(hit)+'</span>':'')+'</span></button></li>'});
+          if(CATS[st.cat]){const bs=B.filter(b=>b.c===st.cat&&b.v===k);hit=L(cl+' '+bs.length+'件:',cl+': '+bs.length+' here — ')+bs.slice(0,6).map(b=>b.n+' '+bx(b.b)).join(SEP())+(bs.length>6?L(' ほか'+(bs.length-6)+'件',' and '+(bs.length-6)+' more'):'')}
+          else hit=w.p.includes(k)?L(cl+'の主な会場','Main venue for '+cl):L(cl+'の一部がある会場','Some '+cl+' here')}}
+      h+='<li class="'+cls+'"><button type="button" data-s="'+i+'" class="'+(st.step===i?'cur':'')+'"><span class="n">'+(x.alt?'·':++num)+'</span><span class="t">'+esc(P(x.t))+'</span><span><span class="w">'+esc(tx[0])+(x.tag?' <span class="rq">'+P(TAG[x.tag])+'</span>':'')+'</span><span class="d">'+(x.alt===2?L('別案。','Alternative. '):'')+esc(tx[1])+'</span>'+(hit?'<span class="hit">'+esc(hit)+'</span>':'')+'</span></button></li>'});
     h+='</ol>';
-    if(d.s.some(x=>x[5]))h+='<p class="small" style="margin:8px 0 0"><a href="#yoyaku">予約・チケットのリンク一覧を見る</a></p>';
-    if(st.cat){const tv=new Set(d.s.map(x=>x[1]).filter(Boolean)),miss=w.p.concat(w.s).filter(k=>!tv.has(k));
+    if(d.s.some(x=>x.tag))h+='<p class="small" style="margin:8px 0 0"><a href="#yoyaku">'+L('予約・チケットのリンク一覧を見る','See the booking and ticket links')+'</a></p>';
+    if(st.cat){const tv=new Set(d.s.map(x=>x.v).filter(Boolean)),miss=w.p.concat(w.s).filter(k=>!tv.has(k));
       h+='<div class="explain">';
-      if(!miss.length)h+='「'+cl+'」の会場は、この日のルートですべて通ります。';
-      else{h+='この日のルートに入っていない「'+cl+'」の会場:';
-        miss.forEach(k=>{const ds=dayOf(k);h+='<div class="wr"><button type="button" class="vbtn" data-go="'+k+'">'+esc(vshort(k))+'</button><span>'+(ds.map(dd=>'<button type="button" class="chip" data-d="'+dd.k+'">'+dd.l+'</button>').join(' ')||'<span class="small">どの日にも未設定</span>')+'</span></div>'})}
+      if(!miss.length)h+=L('「'+esc(cl)+'」の会場は、この日のルートですべて通ります。','This day\'s route passes every venue for "'+esc(cl)+'".');
+      else{h+=L('この日のルートに入っていない「'+esc(cl)+'」の会場:','Venues for "'+esc(cl)+'" not on this day\'s route:');
+        miss.forEach(k=>{const ds=dayOf(k);h+='<div class="wr"><button type="button" class="vbtn" data-go="'+k+'">'+esc(vshort(k))+'</button><span>'+(ds.map(dd=>'<button type="button" class="chip" data-d="'+dd.k+'">'+P(dd.l)+'</button>').join(' ')||'<span class="small">'+L('どの日にも未設定','not on any day')+'</span>')+'</span></div>'})}
       h+='</div>'}
   }
   $('#sidebody').innerHTML=h;
 }
 function venue(){
   const k=st.venue,el=$('#vd');
-  if(!k){el.innerHTML='<p class="small">ホールを押すと、ブース番号帯・注目ブース・セッションが出ます。</p>';return}
-  const v=V[k];let h='<h2>'+esc(v.n)+'</h2><div class="meta"><span class="tag b">ブース '+esc(v.b)+'</span>'+(v.cnt?'<span class="tag">約'+v.cnt.toLocaleString()+'社</span>':'')+v.cats.map(c=>'<span class="tag">'+esc(c)+'</span>').join('')+'</div><p>'+esc(v.tip)+'</p>';
+  if(!k){el.innerHTML='<p class="small">'+L('ホールを押すと、ブース番号帯・注目ブース・セッションが出ます。','Tap a hall to see its booth range, listed booths and sessions.')+'</p>';return}
+  const v=V[k];let h='<h2>'+esc(vname(k))+'</h2><div class="meta"><span class="tag b">'+L('ブース ','Booths ')+esc(P(v.b))+'</span>'+(v.cnt?'<span class="tag">'+L('約'+v.cnt.toLocaleString()+'社','~'+v.cnt.toLocaleString()+' exhibitors')+'</span>':'')+v.cats.map(c=>'<span class="tag">'+esc(P(c))+'</span>').join('')+'</div><p>'+esc(P(v.tip))+'</p>';
   const bs=B.filter(x=>x.v===k);
-  if(bs.length){h+='<h3>掲載ブース '+bs.length+'件</h3>';const by={};bs.forEach(x=>(by[x.c]=by[x.c]||[]).push(x));
-    for(const c in by)h+='<p style="margin:6px 0 3px;font-size:12.5px;font-weight:700">'+CAT[c]+'</p><div class="bl">'+by[c].map(x=>'<span>'+esc(x.n)+'<b>'+esc(x.b)+'</b></span>').join('')+'</div>'}
+  if(bs.length){h+='<h3>'+L('掲載ブース '+bs.length+'件',bs.length+' listed booths')+'</h3>';const by={};bs.forEach(x=>(by[x.c]=by[x.c]||[]).push(x));
+    for(const c in by)h+='<p style="margin:6px 0 3px;font-size:12.5px;font-weight:700">'+esc(P(CATS[c]))+'</p><div class="bl">'+by[c].map(x=>'<span>'+esc(x.n)+'<b>'+esc(bx(x.b))+'</b></span>').join('')+'</div>'}
   const ss=SES.filter(x=>x[2]===k);
-  if(ss.length)h+='<h3>ここで開かれるセッション</h3><ul>'+ss.map(x=>'<li><b>'+x[0]+'</b> '+esc(x[1])+'('+x[3]+')</li>').join('')+'</ul>';
+  if(ss.length)h+='<h3>'+L('ここで開かれるセッション','Sessions here')+'</h3><ul>'+ss.map(x=>'<li><b>'+x[0]+'</b> '+esc(P(x[1])+(x[4]?P(PREM):''))+L('(',' (')+esc(P(x[3]))+')</li>').join('')+'</ul>';
   el.innerHTML=h;
 }
 function rows(){const q=st.q.trim().toLowerCase();
-  const dv=st.mode==='day'&&!st.venue?new Set(DAYS[st.day].s.map(x=>x[1]).filter(Boolean)):null;
-  return B.filter(x=>(!st.venue||x.v===st.venue)&&(!dv||dv.has(x.v))&&(!CAT[st.cat]||x.c===st.cat)&&(!q||(x.n+' '+x.b+' '+V[x.v].n).toLowerCase().includes(q)))}
+  const dv=st.mode==='day'&&!st.venue?new Set(DAYS[st.day].s.map(x=>x.v).filter(Boolean)):null;
+  return B.filter(x=>(!st.venue||x.v===st.venue)&&(!dv||dv.has(x.v))&&(!CATS[st.cat]||x.c===st.cat)&&(!q||(x.n+' '+x.b+' '+bx(x.b)+' '+vname(x.v)).toLowerCase().includes(q)))}
 function table(){const r=rows();
-  $('#cnt').textContent=r.length+' / '+B.length+'件'+(st.mode==='day'?'・'+DAYS[st.day].l+'のルート':'')+(st.venue?'・'+vshort(st.venue):'')+(CAT[st.cat]?'・'+CAT[st.cat]:'');
-  $('#tb').innerHTML=r.map(x=>'<tr class="'+(done.has(x.id)?'done':'')+'"><td class="ck"><input type="checkbox" id="c-'+x.id+'" data-id="'+x.id+'" aria-label="'+esc(x.n)+' を訪問済みにする"'+(done.has(x.id)?' checked':'')+'></td><td>'+esc(x.n)+'<span class="msub">'+CAT[x.c]+'</span></td><td class="cc">'+CAT[x.c]+'</td><td><button type="button" class="vbtn" data-go="'+x.v+'">'+esc(vshort(x.v))+'</button></td><td class="bn">'+esc(x.b)+'</td></tr>').join('')||'<tr><td colspan="5" class="small">該当なし。「絞り込みを解除」を押すと全件に戻ります。</td></tr>';
+  $('#q').placeholder=L('企業名・ブース番号','Company or booth number');
+  $('#cnt').textContent=L(r.length+' / '+B.length+'件',r.length+' of '+B.length)+(st.mode==='day'?L('・'+P(DAYS[st.day].l)+'のルート',' · '+P(DAYS[st.day].l)+' route'):'')+(st.venue?' · '+vshort(st.venue):'')+(CATS[st.cat]?' · '+P(CATS[st.cat]):'');
+  $('#tb').innerHTML=r.map(x=>'<tr class="'+(done.has(x.id)?'done':'')+'"><td class="ck"><input type="checkbox" id="c-'+x.id+'" data-id="'+x.id+'" aria-label="'+esc(L(x.n+' を訪問済みにする','Mark '+x.n+' as visited'))+'"'+(done.has(x.id)?' checked':'')+'></td><td>'+esc(x.n)+'<span class="msub">'+esc(P(CATS[x.c]))+'</span></td><td class="cc">'+esc(P(CATS[x.c]))+'</td><td><button type="button" class="vbtn" data-go="'+x.v+'">'+esc(vshort(x.v))+'</button></td><td class="bn">'+esc(bx(x.b))+'</td></tr>').join('')||'<tr><td colspan="5" class="small">'+L('該当なし。「絞り込みを解除」を押すと全件に戻ります。','No matches. "Clear filters" brings back the full list.')+'</td></tr>';
 }
 function draw(){side();paint();venue();table()}
+function setLang(l){lang=l==='en'?'en':'ja';const r=document.documentElement;r.setAttribute('data-lang',lang);r.lang=lang;
+  document.title=L('CES 2027 巡り方マップ','CES 2027 Route Map');
+  document.querySelectorAll('[data-lang-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.langSet===lang));
+  try{localStorage.setItem('ces2027-lang',lang)}catch(e){}
+  layout();draw()}
 function toVd(){const v=$('#vd');v.style.scrollMarginTop=($('.mapcard').offsetHeight+8)+'px';v.scrollIntoView({behavior:'smooth',block:'start'})}
 function go(k){st.venue=st.venue===k?null:k;draw();if(mq.matches&&st.venue)toVd()}
 
 document.addEventListener('click',e=>{const t=e.target.closest('button,.v');if(!t)return;
+  if(t.dataset.langSet){setLang(t.dataset.langSet);return}
   if(t.id==='m-cat'){st.mode='cat';st.step=-1}
   else if(t.id==='m-day'){st.mode='day';st.venue=null}
   else if(t.id==='ovb'){st.open=!st.open}
   else if(t.dataset.jd){st.mode='day';st.day=+t.dataset.jd;st.step=-1;st.venue=null;st.open=false}
   else if(t.dataset.c){st.cat=st.cat===t.dataset.c?null:t.dataset.c;st.venue=null;st.open=false}
   else if(t.dataset.d){st.day=+t.dataset.d;st.step=-1;st.venue=null}
-  else if(t.dataset.s){const i=+t.dataset.s;st.step=i;st.venue=DAYS[st.day].s[i][1]||null}
+  else if(t.dataset.s){const i=+t.dataset.s;st.step=i;st.venue=DAYS[st.day].s[i].v||null}
   else if(t.dataset.go){st.venue=t.dataset.go;draw();mq.matches?toVd():document.querySelector('.mapcard').scrollIntoView({behavior:'smooth',block:'nearest'});return}
   else if(t.dataset.v){return go(t.dataset.v)}
   else if(t.id==='clr'){st.venue=null;st.q='';$('#q').value='';st.cat=null}
@@ -596,8 +662,8 @@ $('#q').addEventListener('input',e=>{st.q=e.target.value;table()});
 $('#tb').addEventListener('change',e=>{const id=e.target.dataset.id;if(!id)return;e.target.checked?done.add(id):done.delete(id);
   try{localStorage.setItem('ces2027-visited',JSON.stringify([...done]))}catch(_){}
   e.target.closest('tr').classList.toggle('done',e.target.checked)});
-addEventListener('claude:export',e=>e.detail.setRows('#tb',B.map(x=>({'済':done.has(x.id)?'✓':'','企業':x.n,'分類':CAT[x.c],'会場':V[x.v].n,'ブース':x.b}))));
-function start(d){if(d&&d.mode){st=Object.assign(st,d);$('#q').value=st.q||''}layout();draw()}
+addEventListener('claude:export',e=>e.detail.setRows('#tb',B.map(x=>({[L('済','Done')]:done.has(x.id)?'✓':'',[L('企業','Company')]:x.n,[L('分類','Category')]:P(CATS[x.c]),[L('会場','Venue')]:vname(x.v),[L('ブース','Booth')]:bx(x.b)}))));
+function start(d){if(d&&d.mode){st=Object.assign(st,d);$('#q').value=st.q||''}setLang(lang)}
 mq.addEventListener('change',()=>{layout();paint()});
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>st);
