@@ -142,7 +142,7 @@ svg.map{display:block;width:100%;height:auto}
 .bl span b{font-family:var(--display);font-size:13.5px;font-weight:600;color:var(--muted);margin-left:4px}
 </style>
   <div class="card mapcard">
-    <svg class="map" viewBox="0 0 880 690" role="group" aria-label="CES 2027 venue map (schematic, not to scale)">
+    <svg class="map" viewBox="0 -46 880 736" role="group" aria-label="CES 2027 venue map (schematic, not to scale)">
       <line class="road" x1="118" y1="18" x2="118" y2="672"/><text class="rl" x="100" y="250" transform="rotate(-90 100 250)">LAS VEGAS BLVD(ストリップ)</text>
       <line class="road" x1="492" y1="18" x2="492" y2="380"/><text class="rl" x="484" y="34" text-anchor="end">PARADISE RD</text>
       <line class="road" x1="118" y1="388" x2="862" y2="388"/><text class="rl" x="858" y="406" text-anchor="end">DESERT INN RD</text>
@@ -151,6 +151,7 @@ svg.map{display:block;width:100%;height:auto}
       <rect class="campus" x="132" y="486" width="232" height="112" rx="10" stroke="var(--ven)"/><text class="cl" x="372" y="596" fill="var(--ven)">VENETIAN CAMPUS</text>
       <path class="tx" d="M560 250 V440 H300 V490"/>
       <path class="lp" d="M385 150 L548 168 L612 300 M548 168 L272 418"/>
+      <g class="v ot" data-v="westgate" tabindex="0" role="button"><rect x="700" y="-38" width="132" height="34" rx="5"/><text x="712" y="-16">Westgate</text></g>
       <g class="v ot" data-v="font" tabindex="0" role="button"><rect x="138" y="40" width="136" height="62" rx="5"/><text x="148" y="64">Fontainebleau</text><text class="s" x="148" y="82">CES Foundry(AI・量子)</text></g>
       <g class="v lv" data-v="west" tabindex="0" role="button"><rect x="300" y="50" width="172" height="96" rx="5"/><text x="312" y="76">West Hall</text><text class="s" x="312" y="94">3000–7999</text><text class="s" x="312" y="110">モビリティ / L2 会議室</text></g>
       <g class="v lv" data-v="north" tabindex="0" role="button"><rect x="620" y="40" width="212" height="100" rx="5"/><text x="632" y="66">North Hall</text><text class="s" x="632" y="84">10000–14000番台</text><text class="s" x="632" y="100">AI・ロボット・エネルギー・IoT</text></g>
@@ -301,6 +302,7 @@ tr.done td:not(.ck){opacity:.45;text-decoration:line-through}
     <ul class="ja">
       <li>フィジカルAI 67社の分類とブースは btrax の記事(元データは Embodied Collective のガイド)によります。記事の結論は「まず North Hall で身体、次に South Hall 3 で手とデータ」。</li>
       <li>公式カテゴリとブース番号帯は CTA の会場マップ(2026年9月29日時点)。Venetian のカテゴリは Halls A–D と Hall G の区別が公式マップにないため、A–D を主としています。</li>
+      <li>ブース番号は2026年12月25日に公式の出展者ディレクトリと照合しました。Vbot、MagicLab、KEENON、Light Origins、Galaxea、BodenAI、MoretionTech、Intel の8社は照合できておらず、記事などの表記のままです。</li>
       <li>出展社数は Exposheet の集計(2026年12月15日時点)。</li>
       <li>日別ルートは上の情報から組んだ提案です。展示フロアを回る時刻は目安です。</li>
       <li>セッションと基調講演の日時・部屋は、2026年12月25日に公式スケジュールで確認しました。9月に発表された Stellantis の講演は公式スケジュールに見当たらないため外しています。</li>
@@ -310,6 +312,7 @@ tr.done td:not(.ck){opacity:.45;text-decoration:line-through}
     <ul class="en">
       <li>The 67 physical AI companies, their grouping and booths come from the btrax article (source data: the Embodied Collective guide). Its advice: see the bodies in North Hall first, then the hands and data in South Hall 3.</li>
       <li>Official categories and booth ranges are from CTA's venue maps (as of Sep 29, 2026). The official map does not split Venetian categories between Halls A–D and Hall G, so A–D is treated as the main venue.</li>
+      <li>Booth numbers were checked against the official exhibitor directory on Dec 25, 2026. Eight could not be matched and stay as listed in the sources: Vbot, MagicLab, KEENON, Light Origins, Galaxea, BodenAI, MoretionTech and Intel.</li>
       <li>Exhibitor counts are Exposheet's tally (as of Dec 15, 2026).</li>
       <li>The daily routes are suggestions built from the above. Times for walking the floor are approximate.</li>
       <li>Session and keynote times and rooms were checked against the official schedule on Dec 25, 2026. The Stellantis talk announced in September is not in the official schedule, so it has been removed.</li>
@@ -416,6 +419,9 @@ const V={
  sphere:{n:'Sphere',b:'—',cats:[{ja:'基調講演',en:'Keynote'}],bp:[398,506],
   tip:{ja:'1/6 17:00 の Lenovo 基調講演の会場。CES の登録承認を受けた来場者が対象で、バッジとは別に券が必要です。',
    en:'Venue of the Lenovo keynote on Jan 6 at 5:00 PM. For approved CES registrants, and a separate ticket is required.'}},
+ westgate:{n:'Westgate',b:'Hospitality Suites',cats:[{ja:'スイート展示',en:'Suite exhibits'}],bp:[700,-38],
+  tip:{ja:'LVCC North Hall の北東にあるホテル。スイート形式の展示で、XYZ Embodied AI がここです。Vegas Loop の駅があります。入室条件は事前に確認してください。',
+   en:'Hotel north-east of LVCC North Hall. Suite exhibits, including XYZ Embodied AI. It has a Vegas Loop station. Check access before you go.'}},
  cspace:{n:{ja:'C Space(ARIA・Vdara・Cosmopolitan・Park MGM)',en:'C Space (ARIA, Vdara, Cosmopolitan, Park MGM)'},b:'—',cats:[{ja:'広告',en:'Advertising'},{ja:'エンターテインメント',en:'Entertainment'},{ja:'コンテンツ',en:'Content'}],bp:[140,634],
   tip:{ja:'広告・メディア・コンテンツ事業者の商談キャンパス。技術展示を見る目的なら優先度は低めです。WPP(1/6 11:00)と Take-Two(1/7 10:00)の基調講演は ARIA Level 2 の Mariposa 5。Route 7 のシャトルは水〜金。',
    en:'The deal-making campus for advertising, media and content companies. Lower priority if you are here for technology exhibits. The WPP (Jan 6, 11:00) and Take-Two (Jan 7, 10:00) keynotes are in Mariposa 5, ARIA Level 2. The Route 7 shuttle runs Wednesday to Friday.'}}
@@ -426,7 +432,8 @@ const add=(c,v,s)=>s.split(';').forEach(x=>{const[n,b]=x.split('|');B.push({n:n.
 add('hum','north','Unitree|13331;AgiBot|13322;Booster Robotics|13338;EngineAI|13335;Vbot|13326;RoboParty|13039;LimX Dynamics|12913;MagicLab|12921;Realbotix|12734;Galbot|12516;UniX AI|12506;Noetix|12335;DEEP Robotics|12320;NEURA Robotics|11522;KEENON|10931;Youibot|10738;Beijing Humanoid Robot Innovation Center|10535;PNDbotics|10526;Fourier|10508;Agility Robotics|10502;BXI Robotics|10126;Dexmate|10108;TARS|会議室 N216');
 add('hum','south3','X Square Robot|40017;WIRobotics|40708;Astribot|41252');
 add('hum','encore','Boston Dynamics|ENC 40');
-add('brain','south3','Dyna Robotics|40714;XYZ Embodied AI|40743;Dexmal|40767;Light Origins|40049;MScape|41020;DexForce|41138;PsiBot|41371');
+add('brain','south3','Dyna Robotics|40714;Dexmal|40743;Light Origins|40049;MScape|41020;DexForce|41138;PsiBot|40073');
+add('brain','westgate','XYZ Embodied AI|Hospitality Suites');
 add('brain','north','FieldAI|14037;Archon Robotics|13837;Galaxea|13715;MAUM.AI|13131');
 add('data','south3','PHAIN|41043;BodenAI|41217;HexaCercle|41218;MoretionTech|41561');
 add('data','north','GenRobot|10135;J-Mex|10004');
@@ -438,11 +445,12 @@ add('hand','west','Schaeffler|6240;Hengli|会議室 W313');
 add('ai','north','Thales|14338;PLAUD|13315;Kneron|12131;Aizip|12106;Siemens|11512 / 11914;GIGABYTE|11502;Hitachi|11116;Tiiny AI|10735;Hon Hai Technology Group|10715');
 add('ai','font','Serve Robotics|FB-258;EMD Electronics|FB-254;Vector|FB-202;LG Display|Moonstone 1-2;Tata Electronics|Bowtie 1, 2;Wacom|Opal 1');
 add('ai','vad','Innovation Awards Showcase|50243');
-add('mob','west','Waymo|3741;Red Hat|4777;SoundHound AI|6409;Cerence AI|6829');
+add('mob','west','Waymo|3741;Red Hat|4777;SoundHound AI|6409;Cerence AI|6829 / 6877');
 add('chip','west','Qualcomm|4901;Synopsys|6601');
-add('chip','font','NVIDIA|Bowtie Boardroom, Capri 10 / 11 ほか');
-add('chip','plaza','AMD|CP719;MediaTek|Central Hall / Plaza;NXP Semiconductors|Central Hall / Plaza;Alibaba Cloud|Central Hall / Plaza');
-add('chip','vtower','Intel|Venetian Level 4(Delfino);Marvell|Venetian Level 3;Micron|Venetian Suite 29-226 ほか;SK hynix|Venetian D, Zeno 4803 / 4804');
+add('chip','font','NVIDIA|Bowtie Boardroom, Capri 6–11 ほか / West Hall 3901');
+add('chip','plaza','AMD|CP719;NXP Semiconductors|CP-1035a / CP136');
+add('chip','central','MediaTek|23017;Alibaba Cloud|24635');
+add('chip','vtower','Intel|Venetian Level 4(Delfino);Marvell|Venetian Lido 3101A / B;Micron|Venetian Suite 29-226 ほか;SK hynix|Venetian D, Zeno 4803 / 4804');
 B.forEach(x=>x.id=x.n.replace(/\W+/g,'-').toLowerCase());
 const bx=b=>lang==='en'?b.replace('会議室','Mtg Rm').replace(' ほか',' and others').replace('(Delfino)',' (Delfino)').replace('(South 2)',' (South 2)'):b;
 
@@ -514,7 +522,7 @@ const DAYS=[
   st_('10:40',null,['Fontainebleau:Qualcomm 基調講演 →「Physical AI From Concept to Production」','10:40 に Qualcomm の CES Foundry 基調講演、同じ Azure Ballroom で 11:10 から NVIDIA と Skild AI のセッション。聴くなら North Hall を午後に回します(Digit 5 の初公開とは重なります)。'],['Fontainebleau: Qualcomm keynote, then Physical AI From Concept to Production','The Qualcomm CES Foundry keynote is at 10:40, and the NVIDIA and Skild AI session follows at 11:10 in the same Azure Ballroom. If you attend, move North Hall to the afternoon (this clashes with the Digit 5 unveiling).'],2)]},
  {k:2,l:{ja:'1/7 木',en:'Jan 7 Thu'},t:{ja:'2日目:手とデータを見る(South Hall 3)',en:'Day 2: see the hands and the data (South Hall 3)'},s:[
   st_('9:00','south3',['ハンド・触覚の列','Inspire 40046、Yimu 40036、DH-Robotics 40364、Tsensei 40764、SynDexy 41267、CasiaHand 41557。'],['Hands and tactile row','Inspire 40046, Yimu 40036, DH-Robotics 40364, Tsensei 40764, SynDexy 41267, CasiaHand 41557.']),
-  st_('10:30','south3',['頭脳と学習データ','Dyna 40714、XYZ 40743、Dexmal 40767、PsiBot 41371、BodenAI 41217、HexaCercle 41218、PHAIN 41043。'],['Brains and training data','Dyna 40714, XYZ 40743, Dexmal 40767, PsiBot 41371, BodenAI 41217, HexaCercle 41218, PHAIN 41043.']),
+  st_('10:30','south3',['頭脳と学習データ','Dyna 40714、Dexmal 40743、PsiBot 40073、BodenAI 41217、HexaCercle 41218、PHAIN 41043。'],['Brains and training data','Dyna 40714, Dexmal 40743, PsiBot 40073, BodenAI 41217, HexaCercle 41218, PHAIN 41043.']),
   st_('12:00','south12',['South Hall 2 に寄り道','SenseForge 35851。時間があれば Design & Source で量産パートナーも。'],['Detour to South Hall 2','SenseForge 35851. If time allows, look for production partners in Design & Source.']),
   st_('13:00','central',['Central Hall と Plaza','AMD、MediaTek、NXP などのチップ・プラットフォーム。XR もここ。'],['Central Hall and Plaza','Chip and platform makers such as AMD, MediaTek and NXP. XR is here too.']),
   st_('15:00','north',['N257「Physical AI in Action」','Intel、RLWRLD、Cartken、日立。North Hall Level 2。'],['N257: Physical AI in Action','Intel, RLWRLD, Cartken, Hitachi. North Hall Level 2.']),
@@ -536,7 +544,7 @@ const TAG={prem:{ja:'要プレミアムパス',en:'Premium Pass'},tix:{ja:'要�
 const NOTE={hum:{ja:'27社のうち21社が中国勢。焦点は「歩けるか」から「どの仕事を、どの精度とコストでこなせるか」に移っています。',en:'Of the 27, 21 are Chinese companies. The question has moved from whether it can walk to what job it can do, at what accuracy and cost.'},
  hand:{ja:'21社と、基盤モデル11社のほぼ2倍。差がつくのは手、という見立てです。',en:'Twenty-one companies, nearly double the 11 foundation-model teams. The hands are where the differences show.'},
  data:{ja:'学習データの収集が独立した事業になりつつあります。',en:'Collecting training data is becoming a business of its own.'},
- chip:{ja:'MediaTek・NXP・Alibaba Cloud はブース番号が未掲載です。AMD と NVIDIA、Venetian の各社は出展者一覧(12月15日時点)の表記です。',en:'No booth numbers are listed for MediaTek, NXP and Alibaba Cloud. AMD, NVIDIA and the Venetian entries follow the exhibitor list as of Dec 15.'}};
+ chip:{ja:'公式の出展者ディレクトリ(12月25日時点)の表記です。Intel はディレクトリで確認できていません。',en:'As listed in the official exhibitor directory on Dec 25. Intel could not be confirmed there.'}};
 
 const mq=matchMedia('(max-width:860px)');
 const svg=document.querySelector('svg.map'),deskHTML=svg.innerHTML,deskVB=svg.getAttribute('viewBox'),deskBP={};
@@ -545,7 +553,7 @@ const DESK_EN=[['LAS VEGAS BLVD(ストリップ)','LAS VEGAS BLVD (THE STRIP)'],
 const ML={font:[8,8,126,44,'Fontainebleau','CES Foundry','ot','CES Foundry'],west:[140,8,78,44,'West Hall','モビリティ','lv','Mobility'],north:[226,8,166,44,'North Hall','AI・ロボット 10000–','lv','AI, robots 10000–'],
  encore:[8,58,126,44,'Wynn / Encore','スイート展示','ot','Suites'],plaza:[140,58,78,44,'Plaza','','lv',''],central:[226,58,166,44,'Central Hall','XR・AV 20000–','lv','XR, A/V 20000–'],
  vad:[8,108,68,44,'Halls A–D','50000–','vn','50000–'],vg:[82,108,52,44,'Hall G','Eureka','vn','Eureka'],sphere:[179,130,24,0,'Sphere','','ot',''],south12:[226,108,166,44,{ja:'South Hall 1・2',en:'South Hall 1–2'},'調達 30000–','lv','Sourcing 30000–'],
- vtower:[8,158,126,44,{ja:'Palazzo・上層階',en:'Palazzo, suites'},'基調講演','vn','Keynotes'],south3:[226,158,166,44,'South Hall 3','ロボット部品 40000–','lv','Robot parts 40000–'],cspace:[8,208,126,44,'C Space','ARIA ほか・南へ','ot','ARIA etc., south']};
+ vtower:[8,158,126,44,{ja:'Palazzo・上層階',en:'Palazzo, suites'},'基調講演','vn','Keynotes'],south3:[226,158,166,44,'South Hall 3','ロボット部品 40000–','lv','Robot parts 40000–'],westgate:[140,158,78,44,'Westgate','LVCC の北東','ot','NE of LVCC'],cspace:[8,208,126,44,'C Space','ARIA ほか・南へ','ot','ARIA etc., south']};
 function layout(){
   const m=mq.matches;svg.classList.toggle('m',m);
   if(!m){let h=deskHTML;if(lang==='en')DESK_EN.forEach(([a,b])=>{h=h.split(a).join(b)});svg.setAttribute('viewBox',deskVB);svg.innerHTML=h;for(const k in V)V[k].bp=deskBP[k];return}
